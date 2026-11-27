@@ -36,6 +36,7 @@ summary span:first-child{flex:1}
 .l2{background:rgba(245,159,0,.22);color:#b36b00}
 .l3{background:rgba(224,49,49,.2);color:#c92a2a}
 .rx{background:var(--bg);border-radius:8px;padding:8px 10px}
+summary small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
 .tabs{display:flex;gap:8px;margin-top:12px}
 .tab{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
 .tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -131,10 +132,10 @@ function render(){
  D.forEach(function(e){
   if(cur!=="Tout"&&e[0]!==cur)return;
   var m=L[e[1]]||[1,""];if(lvl&&m[0]!==lvl)return;
-  if(q&&(e[1]+" "+e[2]).toLowerCase().indexOf(q)<0)return;
+  if(q&&(e[1]+" "+nm(e[1])+" "+e[2]).toLowerCase().indexOf(q)<0)return;
   if(e[0]!==last){html+="<h2>"+esc(e[0])+"</h2>";last=e[0]}
   var url="https://www.youtube.com/results?search_query="+encodeURIComponent(e[3]+" tutorial");
-  html+="<details><summary><span>"+esc(e[1])+"</span><span class=\"lvl l"+m[0]+"\">"+LV[m[0]]+"</span></summary><div class=\"body\"><p>"+esc(e[2])+"</p>"+(m[1]?"<p class=\"rx\"><b>Suggestion :</b> "+esc(m[1])+"</p>":"")+"<a class=\"vid\" href=\""+url+"\" target=\"_blank\" rel=\"noopener\">▶ Voir une vidéo</a></div></details>";n++;
+  html+="<details><summary><span>"+nh(e[1])+"</span><span class=\"lvl l"+m[0]+"\">"+LV[m[0]]+"</span></summary><div class=\"body\"><p>"+esc(e[2])+"</p>"+(m[1]?"<p class=\"rx\"><b>Suggestion :</b> "+esc(m[1])+"</p>":"")+"<a class=\"vid\" href=\""+url+"\" target=\"_blank\" rel=\"noopener\">▶ Voir une vidéo</a></div></details>";n++;
  });
  list.innerHTML=n?html:"<p class=\"empty\">Aucun exercice trouvé.</p>";
 }
@@ -144,19 +145,19 @@ var TYPES={'Full body':['push','push','dos','dos','jam','jam','abs'],'Haut du co
 var SEC=[['Échauffement · 3–5 min',['ech']],['Mobilité · 3–5 min',['mob']],['Travail principal · 25–35 min',['push','dos','jam','abs']],['Étirements · 5 min',['etr']]];
 var ses=null,lvlP=2,typeP='Full body';
 function byName(n){for(var i=0;i<D.length;i++)if(D[i][1]===n)return D[i];return null}
-function pick(p,used){var c=D.filter(function(e){var m=L[e[1]]||[1,''];return POOL[p].indexOf(e[0])>=0&&m[0]<=lvlP&&used.indexOf(e[1])<0});return c.length?c[Math.floor(Math.random()*c.length)][1]:null}
-function gen(){var used=[];ses=[];['ech','ech','mob','mob'].concat(TYPES[typeP],['etr','etr','etr']).forEach(function(p){var n=pick(p,used);if(n){used.push(n);ses.push({n:n,p:p})}})}
+function pick(p,used,only){var c=D.filter(function(e){var m=L[e[1]]||[1,''];return POOL[p].indexOf(e[0])>=0&&m[0]<=lvlP&&used.indexOf(e[1])<0&&(!only||only.indexOf(e[1])>=0)});return c.length?c[Math.floor(Math.random()*c.length)][1]:null}
+function gen(av){var used=av?av.slice():[],tg=TGT[typeP],k={mob:0,etr:0};ses=[];['ech','ech','mob','mob'].concat(TYPES[typeP],['etr','etr','etr']).forEach(function(p){var t=null,only=null;if(p==='mob'||p==='etr'){t=tg[k[p]++%tg.length];only=TG[t][p]}var n=pick(p,used,only)||pick(p,used)||pick(p,ses.map(function(x){return x.n}),only);if(n){used.push(n);ses.push({n:n,p:p,t:t})}})}
 function store(){try{return JSON.parse(localStorage.getItem('calis_seances')||'[]')}catch(x){return[]}}
 function put(a){try{localStorage.setItem('calis_seances',JSON.stringify(a));return true}catch(x){return false}}
-function sesText(){var t='Séance '+typeP+' – '+LV[lvlP]+'\n';SEC.forEach(function(s){var r=ses.filter(function(it){return s[1].indexOf(it.p)>=0});if(!r.length)return;t+='\n'+s[0]+'\n';r.forEach(function(it){var m=L[it.n]||[1,''];t+='- '+it.n+(m[1]?' : '+m[1]:'')+'\n'})});return t}
+function sesText(){var t='Séance '+typeP+' – '+LV[lvlP]+'\n';SEC.forEach(function(s){var r=ses.filter(function(it){return s[1].indexOf(it.p)>=0});if(!r.length)return;t+='\n'+s[0]+'\n';r.forEach(function(it){var m=L[it.n]||[1,''];t+='- '+nm(it.n)+(m[1]?' : '+m[1]:'')+'\n'})});return t}
 function copyTxt(t,btn){function ok(){btn.textContent='Copié ✓'}function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}try{navigator.clipboard.writeText(t).then(ok,fb)}catch(x){fb()}}
-function planHTML(){var h='';SEC.forEach(function(s){var any=false;ses.forEach(function(it,i){if(s[1].indexOf(it.p)<0)return;var e=byName(it.n);if(!e)return;if(!any){h+='<h2>'+s[0]+'</h2>';any=true}var m=L[e[1]]||[1,''];var url='https://www.youtube.com/results?search_query='+encodeURIComponent(e[3]+' tutorial');h+='<details><summary><span>'+esc(e[1])+'</span><span class="lvl l'+m[0]+'">'+LV[m[0]]+'</span></summary><div class="body"><p>'+esc(e[2])+'</p>'+(m[1]?'<p class="rx"><b>Suggestion :</b> '+esc(m[1])+'</p>':'')+'<a class="vid" href="'+url+'" target="_blank" rel="noopener">▶ Voir une vidéo</a> <button class="btn" data-i="'+i+'">↻ Remplacer</button></div></details>'})});return h}
+function planHTML(){var h='';SEC.forEach(function(s){var any=false;ses.forEach(function(it,i){if(s[1].indexOf(it.p)<0)return;var e=byName(it.n);if(!e)return;if(!any){h+='<h2>'+s[0]+'</h2>';any=true}var m=L[e[1]]||[1,''];var url='https://www.youtube.com/results?search_query='+encodeURIComponent(e[3]+' tutorial');h+='<details><summary><span>'+nh(e[1])+'</span><span class="lvl l'+m[0]+'">'+LV[m[0]]+'</span></summary><div class="body"><p>'+esc(e[2])+'</p>'+(m[1]?'<p class="rx"><b>Suggestion :</b> '+esc(m[1])+'</p>':'')+'<a class="vid" href="'+url+'" target="_blank" rel="noopener">▶ Voir une vidéo</a> <button class="btn" data-i="'+i+'">↻ Remplacer</button></div></details>'})});return h}
 function renderPlan(msg){
  var h='<h2>Composer ma séance</h2><p class="muted">À 2 séances par semaine, un type Full body avec 2 jours de repos entre les deux est un bon point de départ.</p>';
  h+='<div class="form"><label>Type <select id="pt">'+Object.keys(TYPES).map(function(k){return '<option'+(k===typeP?' selected':'')+'>'+k+'</option>'}).join('')+'</select></label>';
  h+='<label>Niveau <select id="pl">'+[1,2,3].map(function(i){return '<option value="'+i+'"'+(i===lvlP?' selected':'')+'>'+LV[i]+'</option>'}).join('')+'</select></label>';
  h+='<button class="btn" id="pg">🎲 Générer</button></div>';
- if(ses){h+=planHTML()+'<div class="form"><button class="btn" id="ps">💾 Sauvegarder</button><button class="btn" id="pc">📋 Copier</button></div>'+(msg?'<p class="muted">'+msg+'</p>':'')}
+ if(ses){h+=planHTML()+'<div class="form"><button class="btn" id="pb">🔀 Séance B différente</button><button class="btn" id="ps">💾 Sauvegarder</button><button class="btn" id="pc">📋 Copier</button></div>'+(msg?'<p class="muted">'+msg+'</p>':'')}
  var s=store();
  h+='<h2>Mes séances sauvegardées</h2>'+(s.length?s.map(function(x){return '<div class="saved"><span>'+esc(x.d)+' · '+esc(x.t)+' · '+LV[x.l]+'</span><span><button class="btn" data-o="'+x.id+'">Ouvrir</button> <button class="btn" data-x="'+x.id+'">Supprimer</button></span></div>'}).join(''):'<p class="empty">Aucune séance sauvegardée.</p>');
  document.getElementById('plan').innerHTML=h}
@@ -165,13 +166,35 @@ PL.onchange=function(ev){if(ev.target.id==='pt')typeP=ev.target.value;if(ev.targ
 PL.onclick=function(ev){var b=ev.target.closest('button');if(!b)return;
  if(b.id==='pg'){gen();renderPlan()}
  else if(b.id==='ps'){var a=store();a.unshift({id:Date.now(),d:new Date().toLocaleDateString('fr-CA'),t:typeP,l:lvlP,it:ses});renderPlan(put(a)?'Séance sauvegardée ✓':'Sauvegarde impossible dans ce navigateur (navigation privée ?). Utilise « Copier ».')}
+ else if(b.id==='pb'){gen(ses.map(function(x){return x.n}));renderPlan('Séance B générée : elle évite les exercices de la séance A. Sauvegarde la A avant si tu veux la garder.')}
  else if(b.id==='pc'){copyTxt(sesText(),b)}
- else if(b.dataset.i){var i=+b.dataset.i,n=pick(ses[i].p,ses.map(function(x){return x.n}));if(n){ses[i].n=n;renderPlan()}else b.textContent='Aucune alternative'}
+ else if(b.dataset.i){var i=+b.dataset.i,n=pick(ses[i].p,ses.map(function(x){return x.n}),ses[i].t?TG[ses[i].t][ses[i].p]:null);if(n){ses[i].n=n;renderPlan()}else b.textContent='Aucune alternative'}
  else if(b.dataset.o){var f=store().filter(function(x){return String(x.id)===b.dataset.o})[0];if(f){typeP=f.t;lvlP=f.l;ses=f.it.filter(function(it){return byName(it.n)});renderPlan()}}
  else if(b.dataset.x){put(store().filter(function(x){return String(x.id)!==b.dataset.x}));renderPlan()}
 };
 function tab(n){document.getElementById('t1').className='tab'+(n===1?' on':'');document.getElementById('t2').className='tab'+(n===2?' on':'');document.getElementById('bar').hidden=n!==1;list.hidden=n!==1;PL.hidden=n!==2;if(n===2){if(!ses)gen();renderPlan()}}
 document.getElementById('t1').onclick=function(){tab(1)};document.getElementById('t2').onclick=function(){tab(2)};
+D.push(
+['Skills','Marche au mur','Depuis la planche, pieds contre le mur, marche avec les mains vers le mur en montant les pieds jusqu’à ce que la poitrine approche du mur. Redescends de la même façon, en gardant le corps gainé.','wall walk handstand'],
+['Skills','Grenouille','Mains au sol, genoux posés sur le haut des coudes (ou à l’extérieur), penche-toi vers l’avant jusqu’à décoller les pieds. Premier équilibre sur les mains.','frog stand tutorial'],
+['Skills','Poirier ventre au mur','Pieds au mur, mains à 15–30 cm du mur, ventre face au mur, corps aligné, regard entre les mains. Tiens bras tendus, épaules poussées vers le haut.','chest to wall handstand'],
+['Skills','Poirier dos au mur','Depuis une fente, lance une jambe puis l’autre vers le mur, mains au sol, jusqu’à ce que les talons touchent. Tiens quelques secondes, puis redescends sous contrôle.','handstand kick up wall'],
+['Abdos / Gainage','Crunch','Allongé, genoux pliés, mains près des tempes. Enroule les épaules vers les hanches en expirant, sans tirer sur la nuque, puis redescends contrôlé.','crunch proper form'],
+['Abdos / Gainage','Sit-up','Allongé, genoux pliés, pieds au sol (calés si besoin). Monte le buste jusqu’à la position assise en enroulant le dos, puis redescends lentement.','sit up proper form'],
+['Abdos / Gainage','Dish hold','Allongé sur le dos, bras tendus au-dessus de la tête. Soulève épaules et jambes tendues à quelques centimètres du sol, bas du dos collé au sol. Proche du hollow body, avec les bras le long des oreilles.','dish hold gymnastics'],
+['Abdos / Gainage','Extension de jambes allongé','Sur le dos, genoux ramenés vers la poitrine, mains sous les fesses ou au sol. Étends les jambes en gardant le bas du dos collé, puis ramène les genoux.','lying leg extension abs'],
+['Abdos / Gainage','Arche dorsale','Allongé sur le ventre, bras tendus devant. Soulève en même temps bras, poitrine et jambes en contractant dos et fessiers. Tiens sans forcer sur la nuque.','arch hold superman'],
+['Abdos / Gainage','Appui arrière','Assis, jambes tendues, mains derrière toi doigts vers les pieds. Pousse dans les mains et soulève les hanches pour aligner le corps. Tiens, épaules loin des oreilles.','reverse plank rear support']
+);
+var NL={'Marche au mur':[2,'3 × 3–5 reps'],'Grenouille':[1,'4 × 10–20 s'],'Poirier ventre au mur':[2,'4 × 15–30 s'],'Poirier dos au mur':[2,'5 × 3–5 essais'],'Crunch':[1,'3 × 12–20 reps'],'Sit-up':[1,'3 × 10–15 reps'],'Dish hold':[1,'3 × 15–30 s'],'Extension de jambes allongé':[1,'3 × 8–12 reps'],'Arche dorsale':[1,'3 × 15–30 s'],'Appui arrière':[1,'3 × 15–30 s']};
+for(var kk in NL)L[kk]=NL[kk];
+var ord=cats.slice(1);D.sort(function(a,b){return ord.indexOf(a[0])-ord.indexOf(b[0])});
+var NM={'Pompes inclinées / sur les genoux':'Pompes inclinées ou sur les genoux|Incline / knee push-up','Pompes standard':'Pompes standard|Push-up','Pompes diamant':'Pompes diamant|Diamond push-up','Pompes archer':'Pompes archer|Archer push-up','Pompes déclinées':'Pompes déclinées|Decline push-up','Pseudo planche push-ups':'Pompes pseudo planche|Pseudo planche push-up','Pike push-ups':'Pompes en pike|Pike push-up','Poirier contre le mur (pompes)':'Pompes en poirier contre le mur|Wall handstand push-up','Dips sur banc':'Dips sur banc|Bench dip','Dips aux barres parallèles':'Dips aux barres parallèles|Parallel bar dip','Dead hang':'Suspension passive|Dead hang','Scapular pulls':'Tractions scapulaires|Scapular pull','Rows australiens':'Tirages australiens|Australian row','Négatives de tractions':'Tractions négatives|Negative pull-up','Tractions':'Tractions|Pull-up','Tractions en supination (chin-ups)':'Tractions en supination|Chin-up','Squat':'Squat|Bodyweight squat','Fentes':'Fentes|Lunge','Squat bulgare':'Squat bulgare|Bulgarian split squat','Pistol squat':'Squat pistolet|Pistol squat','Nordic curl':'Curl nordique|Nordic curl','Pont fessier':'Pont fessier|Glute bridge','Mollets debout':'Élévations de mollets|Calf raise','Planche (gainage)':'Planche (gainage)|Plank','Planche latérale':'Planche latérale|Side plank','Hollow body':'Position creuse|Hollow body hold','Relevés de jambes suspendu':'Relevés de jambes suspendu|Hanging leg raise','L-sit':'Appui en L|L-sit','Dragon flag':'Drapeau du dragon|Dragon flag','Poirier (handstand)':'Poirier libre|Freestanding handstand','Muscle-up':'Muscle-up (passage de barre)|Muscle-up','Front lever (tuck)':'Drapeau avant, genoux repliés|Tuck front lever','Planche (tuck)':'Planche, genoux repliés|Tuck planche','Rotations articulaires':'Rotations articulaires|Joint rotations','Cat-cow':'Chat-vache|Cat-cow','Jumping jacks':'Sauts étoile|Jumping jacks','Scapular push-ups':'Pompes scapulaires|Scapular push-up','Corde à sauter':'Corde à sauter|Jump rope','Shoulder dislocates':'Dislocations d’épaules|Shoulder dislocates','Rotations thoraciques':'Rotations thoraciques|Thoracic rotations','Hip 90/90':'Mobilité de hanche 90/90|Hip 90/90','Squat profond tenu':'Squat profond tenu|Deep squat hold','World’s greatest stretch':'Le meilleur étirement du monde|World’s greatest stretch','Mobilité des poignets':'Mobilité des poignets|Wrist mobility','Pectoraux au cadre de porte':'Étirement des pectoraux (cadre de porte)|Doorway chest stretch','Ischio-jambiers':'Étirement des ischio-jambiers|Hamstring stretch','Fléchisseurs de hanche':'Étirement des fléchisseurs de hanche|Hip flexor stretch','Quadriceps':'Étirement des quadriceps|Quad stretch','Pigeon':'Posture du pigeon|Pigeon stretch','Triceps / épaules':'Étirement triceps et épaules|Triceps / shoulder stretch','Marche au mur':'Marche au mur|Wall walk','Grenouille':'Grenouille|Frog stand','Poirier ventre au mur':'Poirier ventre au mur|Chest-to-wall handstand','Poirier dos au mur':'Poirier dos au mur (élan)|Back-to-wall handstand kick-up','Crunch':'Crunch (enroulé abdominal)|Crunch','Sit-up':'Relevé de buste|Sit-up','Dish hold':'Dish (tenue)|Dish hold','Extension de jambes allongé':'Extension de jambes allongé|Lying leg extension','Arche dorsale':'Arche dorsale|Arch hold','Appui arrière':'Appui arrière|Rear support'};
+function nm(k){return (NM[k]||k).replace('|',' / ')}
+function nh(k){var a=(NM[k]||k+'|').split('|');return esc(a[0])+(a[1]?'<small>'+esc(a[1])+'</small>':'')}
+POOL.skl=['Skills'];TYPES['Full body'].unshift('skl');TYPES['Haut du corps'].unshift('skl');SEC[2][1].push('skl');
+var TG={haut:{mob:['Shoulder dislocates','Rotations thoraciques','Mobilité des poignets'],etr:['Pectoraux au cadre de porte','Triceps / épaules']},bas:{mob:['Hip 90/90','Squat profond tenu','World’s greatest stretch'],etr:['Ischio-jambiers','Fléchisseurs de hanche','Quadriceps','Pigeon']}};
+var TGT={'Full body':['haut','bas'],'Haut du corps':['haut'],'Bas du corps':['bas']};
 qEl.oninput=render;render();
 </script>
 </body>
