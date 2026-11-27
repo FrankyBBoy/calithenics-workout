@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calisthenics – Exercices</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--text:#1d1d1b;--muted:#6b6b66;--accent:#d9480f;--line:#e3e1da;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--card:#212120;--text:#efede6;--muted:#a3a19a;--accent:#ff8a4c;--line:#35342f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161615;--card:#212120;--text:#efede6;--muted:#a3a19a;--accent:#ff8a4c;--line:#35342f;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:20px 16px 8px;max-width:760px;margin:auto}
+h1{margin:0 0 4px;font-size:1.6rem}
+header p{margin:0;color:var(--muted)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:10px 16px;max-width:760px;margin:auto;z-index:5}
+input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:99px;padding:6px 12px;font:inherit;font-size:.9rem;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+main{max-width:760px;margin:auto;padding:0 16px 40px}
+h2{font-size:1.1rem;margin:22px 0 8px;color:var(--accent)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+summary{padding:12px 14px;cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--muted)}
+details[open] summary::after{content:"–"}
+.body{padding:0 14px 14px}
+.body p{margin:0 0 10px}
+a.vid{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:8px 14px;border-radius:8px;font-size:.9rem;font-weight:600}
+.empty{color:var(--muted);text-align:center;padding:30px 0}
+summary span:first-child{flex:1}
+.lvl{font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:99px;align-self:center;white-space:nowrap}
+.l1{background:rgba(47,158,68,.2);color:#2b8a3e}
+.l2{background:rgba(245,159,0,.22);color:#b36b00}
+.l3{background:rgba(224,49,49,.2);color:#c92a2a}
+.rx{background:var(--bg);border-radius:8px;padding:8px 10px}
+.tabs{display:flex;gap:8px;margin-top:12px}
+.tab{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.form{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:10px 0}
+.form label{display:flex;flex-direction:column;font-size:.85rem;color:var(--muted);gap:2px}
+select{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 12px;border-radius:8px;font:inherit;font-size:.9rem;cursor:pointer}
+.muted{color:var(--muted);margin:0 0 6px;font-size:.9rem}
+.saved{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:6px;font-size:.9rem}
+@media (prefers-color-scheme:dark){.l1{color:#69db7c}.l2{color:#ffc078}.l3{color:#ff8787}}
+</style>
+</head>
+<body>
+<header><h1>Calisthenics</h1><p>Exercices par catégorie et par niveau : touche un exercice pour voir l’exécution et les séries suggérées.</p><div class="tabs"><button class="tab on" id="t1">Exercices</button><button class="tab" id="t2">Ma séance</button></div></header>
+<div class="bar" id="bar"><input id="q" type="search" placeholder="Rechercher un exercice…" aria-label="Rechercher"><div class="chips" id="chips"></div><div class="chips" id="lv"></div></div>
+<main id="list"></main><main id="plan" hidden></main>
+<script>
+// [catégorie, nom, description, requête vidéo]  — modifie/ajoute ici
+var D=[
+["Poussée","Pompes inclinées / sur les genoux","Mains sur un support surélevé (ou genoux au sol), corps gainé. Descends la poitrine vers le support, coudes à environ 45°, puis repousse.","incline push up"],
+["Poussée","Pompes standard","Mains sous les épaules, corps aligné de la tête aux talons. Descends jusqu’à frôler le sol, puis pousse sans cambrer le dos.","push up proper form"],
+["Poussée","Pompes diamant","Mains rapprochées sous la poitrine, pouces et index formant un losange. Coudes près du corps ; cible davantage les triceps.","diamond push up"],
+["Poussée","Pompes archer","Mains très larges. Descends d’un côté en gardant l’autre bras tendu, puis alterne. Étape vers la pompe à une main.","archer push up"],
+["Poussée","Pompes déclinées","Pieds surélevés sur un banc, corps rigide. Sollicite plus le haut des pectoraux et les épaules.","decline push up"],
+["Poussée","Pseudo planche push-ups","Mains près des hanches, doigts vers les pieds, corps incliné vers l’avant. Pousse en gardant les épaules devant les mains.","pseudo planche push up"],
+["Épaules","Pike push-ups","Position en V inversé, hanches hautes. Plie les coudes pour amener le sommet de la tête vers le sol, puis repousse.","pike push up"],
+["Épaules","Poirier contre le mur (pompes)","Dos ou ventre au mur en équilibre sur les mains. Descends la tête avec contrôle, puis repousse. Prérequis : pike push-ups solides.","wall handstand push up"],
+["Dips","Dips sur banc","Mains sur un banc derrière toi, jambes tendues ou pliées. Descends les coudes à 90°, puis remonte en poussant.","bench dips"],
+["Dips","Dips aux barres parallèles","Bras tendus, épaules basses. Descends jusqu’à 90° aux coudes avec le buste légèrement penché, puis remonte.","parallel bar dips"],
+["Dos","Dead hang","Suspendu à la barre, bras tendus, épaules actives. Tiens le plus longtemps possible ; base de la force de grip.","dead hang"],
+["Dos","Scapular pulls","Suspendu bras tendus, abaisse et rapproche les omoplates sans plier les coudes. Apprend à engager le dos.","scapular pull up"],
+["Dos","Rows australiens","Sous une barre basse, corps droit, talons au sol. Tire la poitrine vers la barre en serrant les omoplates.","australian pull up inverted row"],
+["Dos","Négatives de tractions","Pars menton au-dessus de la barre (saut ou marche) et descends en 3 à 5 secondes, bras jusqu’à l’extension.","negative pull up"],
+["Dos","Tractions","Prise pronation un peu plus large que les épaules. Tire jusqu’au menton au-dessus de la barre, descends contrôlé.","pull up proper form"],
+["Dos","Tractions en supination (chin-ups)","Paumes vers toi, mains largeur d’épaules. Plus de biceps ; souvent plus accessible que les tractions classiques.","chin up"],
+["Jambes","Squat","Pieds largeur d’épaules, descends hanches sous les genoux, talons au sol, genoux dans l’axe des orteils.","bodyweight squat"],
+["Jambes","Fentes","Grand pas en avant, descends le genou arrière près du sol, puis reviens. Garde le buste droit.","lunge form"],
+["Jambes","Squat bulgare","Pied arrière sur un banc. Descends à la verticale sur la jambe avant, puis remonte en poussant dans le talon.","bulgarian split squat"],
+["Jambes","Pistol squat","Squat sur une jambe, l’autre tendue devant. Commence avec un support ou une boîte pour contrôler la descente.","pistol squat progression"],
+["Jambes","Nordic curl","Genoux au sol, pieds bloqués. Penche le corps vers l’avant en freinant avec les ischio-jambiers, puis remonte.","nordic curl"],
+["Jambes","Pont fessier","Allongé, pieds au sol. Pousse les hanches vers le haut, serre les fessiers en haut, redescends.","glute bridge"],
+["Jambes","Mollets debout","Sur une marche, monte sur la pointe des pieds puis redescends talons sous le niveau de la marche.","calf raise"],
+["Abdos / Gainage","Planche (gainage)","Sur les avant-bras, corps aligné, abdos et fessiers serrés. Ne creuse pas le bas du dos.","plank proper form"],
+["Abdos / Gainage","Planche latérale","Sur un avant-bras, hanches levées, corps en ligne droite. Tiens et change de côté.","side plank"],
+["Abdos / Gainage","Hollow body","Sur le dos, bas du dos collé au sol, bras et jambes tendus et légèrement soulevés. Fondation des skills.","hollow body hold"],
+["Abdos / Gainage","Relevés de jambes suspendu","Suspendu à la barre, lève les jambes tendues (ou genoux pliés) sans élan, redescends lentement.","hanging leg raise"],
+["Abdos / Gainage","L-sit","Mains sur le sol ou des barres, bras tendus, jambes tendues à l’horizontale. Commence jambes pliées.","L-sit tutorial"],
+["Abdos / Gainage","Dragon flag","Allongé sur un banc en t’agrippant derrière la tête, lève le corps rigide et redescends sans toucher le banc.","dragon flag tutorial"],
+["Skills","Poirier (handstand)","Mains largeur d’épaules, corps aligné, regard entre les mains. Travaille d’abord contre le mur.","handstand tutorial beginner"],
+["Skills","Muscle-up","Traction explosive puis transition au-dessus de la barre et dip. Exige tractions et dips solides.","muscle up tutorial"],
+["Skills","Front lever (tuck)","Suspendu, genoux repliés, dos à l’horizontale, bras tendus. Progresse vers jambes tendues.","tuck front lever"],
+["Skills","Planche (tuck)","Appui sur les mains, genoux repliés, corps penché vers l’avant, pieds décollés du sol.","tuck planche"],
+["Échauffement","Rotations articulaires","Poignets, coudes, épaules, hanches, genoux, chevilles : 10 cercles par sens, amplitude progressive.","joint rotation warm up"],
+["Échauffement","Cat-cow","À quatre pattes, alterne dos rond et dos creux en synchronisant la respiration.","cat cow"],
+["Échauffement","Jumping jacks","Saute en écartant jambes et bras, puis reviens. Monte la température du corps en 1 à 2 minutes.","jumping jacks"],
+["Échauffement","Scapular push-ups","En planche bras tendus, rapproche puis écarte les omoplates sans plier les coudes.","scapular push up"],
+["Échauffement","Corde à sauter","Petits rebonds sur l’avant-pied, poignets qui tournent la corde. 1 à 3 minutes.","jump rope beginner"],
+["Mobilité","Shoulder dislocates","Avec un bâton ou une bande, passe les bras tendus de l’avant vers l’arrière du corps, prise assez large.","shoulder dislocates"],
+["Mobilité","Rotations thoraciques","À quatre pattes, main derrière la tête, ouvre le coude vers le plafond en suivant du regard.","thoracic rotation"],
+["Mobilité","Hip 90/90","Assis, une jambe devant et l’autre sur le côté, genoux à 90°. Bascule d’un côté à l’autre.","90 90 hip mobility"],
+["Mobilité","Squat profond tenu","Descends en squat complet, talons au sol, coudes poussant les genoux. Tiens 30 à 60 s.","deep squat hold mobility"],
+["Mobilité","World’s greatest stretch","En fente, pose la main au sol, ouvre le buste vers le plafond, puis étire l’ischio. Alterne.","world's greatest stretch"],
+["Mobilité","Mobilité des poignets","Mains au sol doigts vers l’avant, puis vers les côtés et l’arrière, en balançant doucement le poids.","wrist mobility calisthenics"],
+["Étirements","Pectoraux au cadre de porte","Avant-bras sur le cadre, avance le buste jusqu’à sentir l’étirement. 30 s par côté.","doorway chest stretch"],
+["Étirements","Ischio-jambiers","Assis, jambe tendue, penche-toi depuis les hanches en gardant le dos plat. 30 à 60 s.","hamstring stretch"],
+["Étirements","Fléchisseurs de hanche","Genou au sol en fente, bassin basculé vers l’arrière, pousse les hanches vers l’avant.","hip flexor stretch"],
+["Étirements","Quadriceps","Debout, tire le talon vers la fesse, genoux joints, bassin neutre. 30 s par jambe.","quad stretch"],
+["Étirements","Pigeon","Une jambe repliée devant, l’autre tendue derrière, buste penché vers l’avant. Étire fessiers et hanche.","pigeon pose stretch"],
+["Étirements","Triceps / épaules","Coude plié derrière la tête, l’autre main pousse doucement sur le coude. Puis bras croisé devant la poitrine.","triceps shoulder stretch"]
+];
+var cats=["Tout"].concat(D.map(function(e){return e[0]}).filter(function(c,i,a){return a.indexOf(c)===i}));
+var lvl=0,cur="Tout",qEl=document.getElementById("q"),list=document.getElementById("list"),chips=document.getElementById("chips");
+cats.forEach(function(c){var b=document.createElement("button");b.className="chip"+(c===cur?" on":"");b.textContent=c;b.onclick=function(){cur=c;[].forEach.call(chips.children,function(x){x.className="chip"+(x.textContent===cur?" on":"")});render()};chips.appendChild(b)});
+var LV=["","Débutant","Intermédiaire","Avancé"];
+// nom : [niveau 1-3, séries × reps suggérées]
+var L={
+"Pompes inclinées / sur les genoux":[1,"3 × 8–15 reps"],"Pompes standard":[2,"3 × 8–15 reps"],"Pompes diamant":[2,"3 × 6–12 reps"],"Pompes archer":[3,"3 × 4–8 reps par côté"],"Pompes déclinées":[2,"3 × 8–12 reps"],"Pseudo planche push-ups":[3,"3 × 5–10 reps"],
+"Pike push-ups":[2,"3 × 6–12 reps"],"Poirier contre le mur (pompes)":[3,"3 × 3–6 reps"],
+"Dips sur banc":[1,"3 × 8–15 reps"],"Dips aux barres parallèles":[2,"3 × 5–12 reps"],
+"Dead hang":[1,"3 × 20–45 s"],"Scapular pulls":[1,"3 × 8–12 reps"],"Rows australiens":[1,"3 × 8–12 reps"],"Négatives de tractions":[1,"3 × 3–5 reps (descente de 3–5 s)"],"Tractions":[2,"3 × 5–10 reps"],"Tractions en supination (chin-ups)":[2,"3 × 5–10 reps"],
+"Squat":[1,"3 × 12–20 reps"],"Fentes":[1,"3 × 8–12 reps par jambe"],"Squat bulgare":[2,"3 × 8–12 reps par jambe"],"Pistol squat":[3,"3 × 3–6 reps par jambe"],"Nordic curl":[3,"3 × 3–6 reps"],"Pont fessier":[1,"3 × 12–20 reps"],"Mollets debout":[1,"3 × 15–25 reps"],
+"Planche (gainage)":[1,"3 × 20–60 s"],"Planche latérale":[1,"3 × 20–45 s par côté"],"Hollow body":[2,"3 × 15–30 s"],"Relevés de jambes suspendu":[2,"3 × 6–12 reps"],"L-sit":[3,"5 × 5–15 s"],"Dragon flag":[3,"3 × 3–6 reps"],
+"Poirier (handstand)":[3,"5 × 10–30 s"],"Muscle-up":[3,"5 × 1–3 reps"],"Front lever (tuck)":[3,"5 × 5–10 s"],"Planche (tuck)":[3,"5 × 5–10 s"],
+"Rotations articulaires":[1,"10 cercles par sens, par articulation"],"Cat-cow":[1,"10–15 cycles"],"Jumping jacks":[1,"1–2 min"],"Scapular push-ups":[1,"2 × 10 reps"],"Corde à sauter":[1,"1–3 min"],
+"Shoulder dislocates":[1,"2 × 10 reps"],"Rotations thoraciques":[1,"2 × 8 reps par côté"],"Hip 90/90":[1,"2 × 6–8 bascules"],"Squat profond tenu":[1,"2 × 30–60 s"],"World’s greatest stretch":[1,"2 × 5 reps par côté"],"Mobilité des poignets":[1,"1–2 min"],
+"Pectoraux au cadre de porte":[1,"2 × 30 s par côté"],"Ischio-jambiers":[1,"2 × 30–60 s par jambe"],"Fléchisseurs de hanche":[1,"2 × 30–60 s par côté"],"Quadriceps":[1,"2 × 30 s par jambe"],"Pigeon":[2,"2 × 30–60 s par côté"],"Triceps / épaules":[1,"2 × 30 s par côté"]
+};
+var lvEl=document.getElementById("lv");
+["Tous niveaux","Débutant","Intermédiaire","Avancé"].forEach(function(t,i){var b=document.createElement("button");b.className="chip"+(i===0?" on":"");b.textContent=t;b.onclick=function(){lvl=i;[].forEach.call(lvEl.children,function(x,j){x.className="chip"+(j===i?" on":"")});render()};lvEl.appendChild(b)});
+function esc(s){return s.replace(/[&<>"]/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]})}
+function render(){
+ var q=qEl.value.trim().toLowerCase(),html="",last="",n=0;
+ D.forEach(function(e){
+  if(cur!=="Tout"&&e[0]!==cur)return;
+  var m=L[e[1]]||[1,""];if(lvl&&m[0]!==lvl)return;
+  if(q&&(e[1]+" "+e[2]).toLowerCase().indexOf(q)<0)return;
+  if(e[0]!==last){html+="<h2>"+esc(e[0])+"</h2>";last=e[0]}
+  var url="https://www.youtube.com/results?search_query="+encodeURIComponent(e[3]+" tutorial");
+  html+="<details><summary><span>"+esc(e[1])+"</span><span class=\"lvl l"+m[0]+"\">"+LV[m[0]]+"</span></summary><div class=\"body\"><p>"+esc(e[2])+"</p>"+(m[1]?"<p class=\"rx\"><b>Suggestion :</b> "+esc(m[1])+"</p>":"")+"<a class=\"vid\" href=\""+url+"\" target=\"_blank\" rel=\"noopener\">▶ Voir une vidéo</a></div></details>";n++;
+ });
+ list.innerHTML=n?html:"<p class=\"empty\">Aucun exercice trouvé.</p>";
+}
+var PUSH=['Poussée','Épaules','Dips'];
+var POOL={ech:['Échauffement'],mob:['Mobilité'],push:PUSH,dos:['Dos'],jam:['Jambes'],abs:['Abdos / Gainage'],etr:['Étirements']};
+var TYPES={'Full body':['push','push','dos','dos','jam','jam','abs'],'Haut du corps':['push','push','push','dos','dos','dos','abs'],'Bas du corps':['jam','jam','jam','jam','abs','abs']};
+var SEC=[['Échauffement · 3–5 min',['ech']],['Mobilité · 3–5 min',['mob']],['Travail principal · 25–35 min',['push','dos','jam','abs']],['Étirements · 5 min',['etr']]];
+var ses=null,lvlP=2,typeP='Full body';
+function byName(n){for(var i=0;i<D.length;i++)if(D[i][1]===n)return D[i];return null}
+function pick(p,used){var c=D.filter(function(e){var m=L[e[1]]||[1,''];return POOL[p].indexOf(e[0])>=0&&m[0]<=lvlP&&used.indexOf(e[1])<0});return c.length?c[Math.floor(Math.random()*c.length)][1]:null}
+function gen(){var used=[];ses=[];['ech','ech','mob','mob'].concat(TYPES[typeP],['etr','etr','etr']).forEach(function(p){var n=pick(p,used);if(n){used.push(n);ses.push({n:n,p:p})}})}
+function store(){try{return JSON.parse(localStorage.getItem('calis_seances')||'[]')}catch(x){return[]}}
+function put(a){try{localStorage.setItem('calis_seances',JSON.stringify(a));return true}catch(x){return false}}
+function sesText(){var t='Séance '+typeP+' – '+LV[lvlP]+'\n';SEC.forEach(function(s){var r=ses.filter(function(it){return s[1].indexOf(it.p)>=0});if(!r.length)return;t+='\n'+s[0]+'\n';r.forEach(function(it){var m=L[it.n]||[1,''];t+='- '+it.n+(m[1]?' : '+m[1]:'')+'\n'})});return t}
+function copyTxt(t,btn){function ok(){btn.textContent='Copié ✓'}function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}try{navigator.clipboard.writeText(t).then(ok,fb)}catch(x){fb()}}
+function planHTML(){var h='';SEC.forEach(function(s){var any=false;ses.forEach(function(it,i){if(s[1].indexOf(it.p)<0)return;var e=byName(it.n);if(!e)return;if(!any){h+='<h2>'+s[0]+'</h2>';any=true}var m=L[e[1]]||[1,''];var url='https://www.youtube.com/results?search_query='+encodeURIComponent(e[3]+' tutorial');h+='<details><summary><span>'+esc(e[1])+'</span><span class="lvl l'+m[0]+'">'+LV[m[0]]+'</span></summary><div class="body"><p>'+esc(e[2])+'</p>'+(m[1]?'<p class="rx"><b>Suggestion :</b> '+esc(m[1])+'</p>':'')+'<a class="vid" href="'+url+'" target="_blank" rel="noopener">▶ Voir une vidéo</a> <button class="btn" data-i="'+i+'">↻ Remplacer</button></div></details>'})});return h}
+function renderPlan(msg){
+ var h='<h2>Composer ma séance</h2><p class="muted">À 2 séances par semaine, un type Full body avec 2 jours de repos entre les deux est un bon point de départ.</p>';
+ h+='<div class="form"><label>Type <select id="pt">'+Object.keys(TYPES).map(function(k){return '<option'+(k===typeP?' selected':'')+'>'+k+'</option>'}).join('')+'</select></label>';
+ h+='<label>Niveau <select id="pl">'+[1,2,3].map(function(i){return '<option value="'+i+'"'+(i===lvlP?' selected':'')+'>'+LV[i]+'</option>'}).join('')+'</select></label>';
+ h+='<button class="btn" id="pg">🎲 Générer</button></div>';
+ if(ses){h+=planHTML()+'<div class="form"><button class="btn" id="ps">💾 Sauvegarder</button><button class="btn" id="pc">📋 Copier</button></div>'+(msg?'<p class="muted">'+msg+'</p>':'')}
+ var s=store();
+ h+='<h2>Mes séances sauvegardées</h2>'+(s.length?s.map(function(x){return '<div class="saved"><span>'+esc(x.d)+' · '+esc(x.t)+' · '+LV[x.l]+'</span><span><button class="btn" data-o="'+x.id+'">Ouvrir</button> <button class="btn" data-x="'+x.id+'">Supprimer</button></span></div>'}).join(''):'<p class="empty">Aucune séance sauvegardée.</p>');
+ document.getElementById('plan').innerHTML=h}
+var PL=document.getElementById('plan');
+PL.onchange=function(ev){if(ev.target.id==='pt')typeP=ev.target.value;if(ev.target.id==='pl')lvlP=+ev.target.value};
+PL.onclick=function(ev){var b=ev.target.closest('button');if(!b)return;
+ if(b.id==='pg'){gen();renderPlan()}
+ else if(b.id==='ps'){var a=store();a.unshift({id:Date.now(),d:new Date().toLocaleDateString('fr-CA'),t:typeP,l:lvlP,it:ses});renderPlan(put(a)?'Séance sauvegardée ✓':'Sauvegarde impossible dans ce navigateur (navigation privée ?). Utilise « Copier ».')}
+ else if(b.id==='pc'){copyTxt(sesText(),b)}
+ else if(b.dataset.i){var i=+b.dataset.i,n=pick(ses[i].p,ses.map(function(x){return x.n}));if(n){ses[i].n=n;renderPlan()}else b.textContent='Aucune alternative'}
+ else if(b.dataset.o){var f=store().filter(function(x){return String(x.id)===b.dataset.o})[0];if(f){typeP=f.t;lvlP=f.l;ses=f.it.filter(function(it){return byName(it.n)});renderPlan()}}
+ else if(b.dataset.x){put(store().filter(function(x){return String(x.id)!==b.dataset.x}));renderPlan()}
+};
+function tab(n){document.getElementById('t1').className='tab'+(n===1?' on':'');document.getElementById('t2').className='tab'+(n===2?' on':'');document.getElementById('bar').hidden=n!==1;list.hidden=n!==1;PL.hidden=n!==2;if(n===2){if(!ses)gen();renderPlan()}}
+document.getElementById('t1').onclick=function(){tab(1)};document.getElementById('t2').onclick=function(){tab(2)};
+qEl.oninput=render;render();
+</script>
+</body>
+</html>
