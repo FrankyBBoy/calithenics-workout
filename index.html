@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Calisthenics – Exercices</title>
 <style>
-:root{--bg:#f6f5f1;--card:#fff;--text:#1d1d1b;--muted:#6b6b66;--accent:#d9480f;--line:#e3e1da;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--card:#212120;--text:#efede6;--muted:#a3a19a;--accent:#ff8a4c;--line:#35342f;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#161615;--card:#212120;--text:#efede6;--muted:#a3a19a;--accent:#ff8a4c;--line:#35342f;color-scheme:dark}
+:root{--bg:#f6f5f1;--card:#fff;--text:#1d1d1b;--muted:#6b6b66;--accent:#1971c2;--on-accent:#fff;--line:#e3e1da;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--card:#212120;--text:#efede6;--muted:#a3a19a;--accent:#74c0fc;--on-accent:#0b2540;--line:#35342f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161615;--card:#212120;--text:#efede6;--muted:#a3a19a;--accent:#74c0fc;--on-accent:#0b2540;--line:#35342f;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -18,7 +18,7 @@ header p{margin:0;color:var(--muted)}
 input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px}
 .chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:99px;padding:6px 12px;font:inherit;font-size:.9rem;cursor:pointer}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 main{max-width:760px;margin:auto;padding:0 16px 40px}
 h2{font-size:1.1rem;margin:22px 0 8px;color:var(--accent)}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
@@ -28,7 +28,7 @@ summary::after{content:"+";color:var(--muted)}
 details[open] summary::after{content:"–"}
 .body{padding:0 14px 14px}
 .body p{margin:0 0 10px}
-a.vid{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:8px 14px;border-radius:8px;font-size:.9rem;font-weight:600}
+a.vid{display:inline-block;background:var(--accent);color:var(--on-accent);text-decoration:none;padding:8px 14px;border-radius:8px;font-size:.9rem;font-weight:600}
 .empty{color:var(--muted);text-align:center;padding:30px 0}
 summary span:first-child{flex:1}
 .lvl{font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:99px;align-self:center;white-space:nowrap}
@@ -39,7 +39,7 @@ summary span:first-child{flex:1}
 summary small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
 .tabs{display:flex;gap:8px;margin-top:12px}
 .tab{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
-.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .form{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:10px 0}
 .form label{display:flex;flex-direction:column;font-size:.85rem;color:var(--muted);gap:2px}
 select{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
@@ -47,12 +47,13 @@ select{padding:8px;border:1px solid var(--line);border-radius:8px;background:var
 .muted{color:var(--muted);margin:0 0 6px;font-size:.9rem}
 .saved{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:6px;font-size:.9rem}
 @media (prefers-color-scheme:dark){.l1{color:#69db7c}.l2{color:#ffc078}.l3{color:#ff8787}}
+.tw{overflow-x:auto;margin:0 0 6px}.prof{width:100%;border-collapse:collapse;font-size:.88rem}.prof th,.prof td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}.prof th{color:var(--muted);font-weight:600}.prof td:first-child{font-weight:600;color:var(--accent)}.body ul,.body ol{margin:0 0 10px;padding-left:20px}.body li{margin-bottom:4px}
 </style>
 </head>
 <body>
-<header><h1>Calisthenics</h1><p>Exercices par catégorie et par niveau : touche un exercice pour voir l’exécution et les séries suggérées.</p><div class="tabs"><button class="tab on" id="t1">Exercices</button><button class="tab" id="t2">Ma séance</button></div></header>
+<header><h1>Calisthenics</h1><p>Exercices par catégorie et par niveau : touche un exercice pour voir l’exécution et les séries suggérées.</p><div class="tabs"><button class="tab on" id="t1">Exercices</button><button class="tab" id="t2">Ma séance</button><button class="tab" id="t3">Guide</button></div></header>
 <div class="bar" id="bar"><input id="q" type="search" placeholder="Rechercher un exercice…" aria-label="Rechercher"><div class="chips" id="chips"></div><div class="chips" id="lv"></div></div>
-<main id="list"></main><main id="plan" hidden></main>
+<main id="list"></main><main id="plan" hidden></main><main id="guide" hidden></main>
 <script>
 // [catégorie, nom, description, requête vidéo]  — modifie/ajoute ici
 var D=[
@@ -107,7 +108,7 @@ var D=[
 ["Étirements","Pigeon","Une jambe repliée devant, l’autre tendue derrière, buste penché vers l’avant. Étire fessiers et hanche.","pigeon pose stretch"],
 ["Étirements","Triceps / épaules","Coude plié derrière la tête, l’autre main pousse doucement sur le coude. Puis bras croisé devant la poitrine.","triceps shoulder stretch"]
 ];
-var cats=["Tout"].concat(D.map(function(e){return e[0]}).filter(function(c,i,a){return a.indexOf(c)===i}));
+var cats=["Tout","Poussée","Épaules","Dips","Dos","Muscle-ups","Skills","Leviers","Jambes","Relevés de jambes","Abdos / Gainage","Échauffement","Mobilité","Étirements"];
 var lvl=0,cur="Tout",qEl=document.getElementById("q"),list=document.getElementById("list"),chips=document.getElementById("chips");
 cats.forEach(function(c){var b=document.createElement("button");b.className="chip"+(c===cur?" on":"");b.textContent=c;b.onclick=function(){cur=c;[].forEach.call(chips.children,function(x){x.className="chip"+(x.textContent===cur?" on":"")});render()};chips.appendChild(b)});
 var LV=["","Débutant","Intermédiaire","Avancé"];
@@ -135,7 +136,7 @@ function render(){
   if(q&&(e[1]+" "+nm(e[1])+" "+e[2]).toLowerCase().indexOf(q)<0)return;
   if(e[0]!==last){html+="<h2>"+esc(e[0])+"</h2>";last=e[0]}
   var url="https://www.youtube.com/results?search_query="+encodeURIComponent(e[3]+" tutorial");
-  html+="<details><summary><span>"+nh(e[1])+"</span><span class=\"lvl l"+m[0]+"\">"+LV[m[0]]+"</span></summary><div class=\"body\"><p>"+esc(e[2])+"</p>"+(m[1]?"<p class=\"rx\"><b>Suggestion :</b> "+esc(m[1])+"</p>":"")+"<a class=\"vid\" href=\""+url+"\" target=\"_blank\" rel=\"noopener\">▶ Voir une vidéo</a></div></details>";n++;
+  html+="<details><summary><span>"+nh(e[1])+"</span><span class=\"lvl l"+m[0]+"\">"+LV[m[0]]+"</span></summary><div class=\"body\"><p>"+esc(e[2])+"</p>"+(m[1]?"<p class=\"rx\"><b>Suggestion :</b> "+esc(m[1])+"</p>":"")+prof(e)+"<a class=\"vid\" href=\""+url+"\" target=\"_blank\" rel=\"noopener\">▶ Voir une vidéo</a></div></details>";n++;
  });
  list.innerHTML=n?html:"<p class=\"empty\">Aucun exercice trouvé.</p>";
 }
@@ -151,7 +152,7 @@ function store(){try{return JSON.parse(localStorage.getItem('calis_seances')||'[
 function put(a){try{localStorage.setItem('calis_seances',JSON.stringify(a));return true}catch(x){return false}}
 function sesText(){var t='Séance '+typeP+' – '+LV[lvlP]+'\n';SEC.forEach(function(s){var r=ses.filter(function(it){return s[1].indexOf(it.p)>=0});if(!r.length)return;t+='\n'+s[0]+'\n';r.forEach(function(it){var m=L[it.n]||[1,''];t+='- '+nm(it.n)+(m[1]?' : '+m[1]:'')+'\n'})});return t}
 function copyTxt(t,btn){function ok(){btn.textContent='Copié ✓'}function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}try{navigator.clipboard.writeText(t).then(ok,fb)}catch(x){fb()}}
-function planHTML(){var h='';SEC.forEach(function(s){var any=false;ses.forEach(function(it,i){if(s[1].indexOf(it.p)<0)return;var e=byName(it.n);if(!e)return;if(!any){h+='<h2>'+s[0]+'</h2>';any=true}var m=L[e[1]]||[1,''];var url='https://www.youtube.com/results?search_query='+encodeURIComponent(e[3]+' tutorial');h+='<details><summary><span>'+nh(e[1])+'</span><span class="lvl l'+m[0]+'">'+LV[m[0]]+'</span></summary><div class="body"><p>'+esc(e[2])+'</p>'+(m[1]?'<p class="rx"><b>Suggestion :</b> '+esc(m[1])+'</p>':'')+'<a class="vid" href="'+url+'" target="_blank" rel="noopener">▶ Voir une vidéo</a> <button class="btn" data-i="'+i+'">↻ Remplacer</button></div></details>'})});return h}
+function planHTML(){var h='';SEC.forEach(function(s){var any=false;ses.forEach(function(it,i){if(s[1].indexOf(it.p)<0)return;var e=byName(it.n);if(!e)return;if(!any){h+='<h2>'+s[0]+'</h2>';any=true}var m=L[e[1]]||[1,''];var url='https://www.youtube.com/results?search_query='+encodeURIComponent(e[3]+' tutorial');h+='<details><summary><span>'+nh(e[1])+'</span><span class="lvl l'+m[0]+'">'+LV[m[0]]+'</span></summary><div class="body"><p>'+esc(e[2])+'</p>'+(m[1]?'<p class="rx"><b>Suggestion :</b> '+esc(m[1])+'</p>':'')+prof(e)+'<a class="vid" href="'+url+'" target="_blank" rel="noopener">▶ Voir une vidéo</a> <button class="btn" data-i="'+i+'">↻ Remplacer</button></div></details>'})});return h}
 function renderPlan(msg){
  var h='<h2>Composer ma séance</h2><p class="muted">À 2 séances par semaine, un type Full body avec 2 jours de repos entre les deux est un bon point de départ.</p>';
  h+='<div class="form"><label>Type <select id="pt">'+Object.keys(TYPES).map(function(k){return '<option'+(k===typeP?' selected':'')+'>'+k+'</option>'}).join('')+'</select></label>';
@@ -172,8 +173,8 @@ PL.onclick=function(ev){var b=ev.target.closest('button');if(!b)return;
  else if(b.dataset.o){var f=store().filter(function(x){return String(x.id)===b.dataset.o})[0];if(f){typeP=f.t;lvlP=f.l;ses=f.it.filter(function(it){return byName(it.n)});renderPlan()}}
  else if(b.dataset.x){put(store().filter(function(x){return String(x.id)!==b.dataset.x}));renderPlan()}
 };
-function tab(n){document.getElementById('t1').className='tab'+(n===1?' on':'');document.getElementById('t2').className='tab'+(n===2?' on':'');document.getElementById('bar').hidden=n!==1;list.hidden=n!==1;PL.hidden=n!==2;if(n===2){if(!ses)gen();renderPlan()}}
-document.getElementById('t1').onclick=function(){tab(1)};document.getElementById('t2').onclick=function(){tab(2)};
+function tab(n){[1,2,3].forEach(function(i){document.getElementById('t'+i).className='tab'+(n===i?' on':'')});document.getElementById('bar').hidden=n!==1;list.hidden=n!==1;PL.hidden=n!==2;document.getElementById('guide').hidden=n!==3;if(n===2){if(!ses)gen();renderPlan()}if(n===3)renderGuide()}
+document.getElementById('t1').onclick=function(){tab(1)};document.getElementById('t2').onclick=function(){tab(2)};document.getElementById('t3').onclick=function(){tab(3)};
 D.push(
 ['Skills','Marche au mur','Depuis la planche, pieds contre le mur, marche avec les mains vers le mur en montant les pieds jusqu’à ce que la poitrine approche du mur. Redescends de la même façon, en gardant le corps gainé.','wall walk handstand'],
 ['Skills','Grenouille','Mains au sol, genoux posés sur le haut des coudes (ou à l’extérieur), penche-toi vers l’avant jusqu’à décoller les pieds. Premier équilibre sur les mains.','frog stand tutorial'],
@@ -190,11 +191,115 @@ var NL={'Marche au mur':[2,'3 × 3–5 reps'],'Grenouille':[1,'4 × 10–20 s'],
 for(var kk in NL)L[kk]=NL[kk];
 var ord=cats.slice(1);D.sort(function(a,b){return ord.indexOf(a[0])-ord.indexOf(b[0])});
 var NM={'Pompes inclinées / sur les genoux':'Pompes inclinées ou sur les genoux|Incline / knee push-up','Pompes standard':'Pompes standard|Push-up','Pompes diamant':'Pompes diamant|Diamond push-up','Pompes archer':'Pompes archer|Archer push-up','Pompes déclinées':'Pompes déclinées|Decline push-up','Pseudo planche push-ups':'Pompes pseudo planche|Pseudo planche push-up','Pike push-ups':'Pompes en pike|Pike push-up','Poirier contre le mur (pompes)':'Pompes en poirier contre le mur|Wall handstand push-up','Dips sur banc':'Dips sur banc|Bench dip','Dips aux barres parallèles':'Dips aux barres parallèles|Parallel bar dip','Dead hang':'Suspension passive|Dead hang','Scapular pulls':'Tractions scapulaires|Scapular pull','Rows australiens':'Tirages australiens|Australian row','Négatives de tractions':'Tractions négatives|Negative pull-up','Tractions':'Tractions|Pull-up','Tractions en supination (chin-ups)':'Tractions en supination|Chin-up','Squat':'Squat|Bodyweight squat','Fentes':'Fentes|Lunge','Squat bulgare':'Squat bulgare|Bulgarian split squat','Pistol squat':'Squat pistolet|Pistol squat','Nordic curl':'Curl nordique|Nordic curl','Pont fessier':'Pont fessier|Glute bridge','Mollets debout':'Élévations de mollets|Calf raise','Planche (gainage)':'Planche (gainage)|Plank','Planche latérale':'Planche latérale|Side plank','Hollow body':'Position creuse|Hollow body hold','Relevés de jambes suspendu':'Relevés de jambes suspendu|Hanging leg raise','L-sit':'Appui en L|L-sit','Dragon flag':'Drapeau du dragon|Dragon flag','Poirier (handstand)':'Poirier libre|Freestanding handstand','Muscle-up':'Muscle-up (passage de barre)|Muscle-up','Front lever (tuck)':'Drapeau avant, genoux repliés|Tuck front lever','Planche (tuck)':'Planche, genoux repliés|Tuck planche','Rotations articulaires':'Rotations articulaires|Joint rotations','Cat-cow':'Chat-vache|Cat-cow','Jumping jacks':'Sauts étoile|Jumping jacks','Scapular push-ups':'Pompes scapulaires|Scapular push-up','Corde à sauter':'Corde à sauter|Jump rope','Shoulder dislocates':'Dislocations d’épaules|Shoulder dislocates','Rotations thoraciques':'Rotations thoraciques|Thoracic rotations','Hip 90/90':'Mobilité de hanche 90/90|Hip 90/90','Squat profond tenu':'Squat profond tenu|Deep squat hold','World’s greatest stretch':'Le meilleur étirement du monde|World’s greatest stretch','Mobilité des poignets':'Mobilité des poignets|Wrist mobility','Pectoraux au cadre de porte':'Étirement des pectoraux (cadre de porte)|Doorway chest stretch','Ischio-jambiers':'Étirement des ischio-jambiers|Hamstring stretch','Fléchisseurs de hanche':'Étirement des fléchisseurs de hanche|Hip flexor stretch','Quadriceps':'Étirement des quadriceps|Quad stretch','Pigeon':'Posture du pigeon|Pigeon stretch','Triceps / épaules':'Étirement triceps et épaules|Triceps / shoulder stretch','Marche au mur':'Marche au mur|Wall walk','Grenouille':'Grenouille|Frog stand','Poirier ventre au mur':'Poirier ventre au mur|Chest-to-wall handstand','Poirier dos au mur':'Poirier dos au mur (élan)|Back-to-wall handstand kick-up','Crunch':'Crunch (enroulé abdominal)|Crunch','Sit-up':'Relevé de buste|Sit-up','Dish hold':'Dish (tenue)|Dish hold','Extension de jambes allongé':'Extension de jambes allongé|Lying leg extension','Arche dorsale':'Arche dorsale|Arch hold','Appui arrière':'Appui arrière|Rear support'};
+var X=[
+['Échauffement','Dips scapulaires|Scapular dip','Sur barres parallèles, bras tendus, descends et remonte les épaules (haussement puis abaissement) sans plier les coudes.','scapular dips',1,'2 × 8–12 reps'],
+['Échauffement','Traction scapulaire à un bras|One-arm scapular pull-up','Suspendu à un bras, abaisse l’épaule vers le bas sans plier le coude. L’autre main peut aider au début.','one arm scapular pull up',3,'2 × 5–8 reps par bras'],
+['Échauffement','Roulade vers assis écarté|Rollover into straddle sit','Sur le dos, jambes tendues au-dessus de la tête. Roule vers l’avant en écartant les jambes jusqu’à la position assise jambes écartées.','rollover to straddle sit',1,'2 × 6–10 reps'],
+['Échauffement','Cercles de genoux|Knee circles','Debout, pieds joints, mains sur les genoux. Fais des cercles avec les genoux dans un sens puis dans l’autre.','knee circles warm up',1,'10 cercles par sens'],
+['Échauffement','Grimpeur|Mountain climbers','En position de pompe, bras tendus, ramène les genoux vers la poitrine en alternant, à un rythme soutenu.','mountain climbers',1,'2 × 20–30 s'],
+['Échauffement','Saut de grenouille|Frog hop','Depuis un squat profond, mains au sol, saute vers l’avant et reçois-toi en squat. Répète en avançant.','frog hop exercise',1,'2 × 8–10 sauts'],
+['Mobilité','Rouleau de massage des omoplates|Scapula foam rolling','Allongé sur le dos, rouleau sous le haut du dos, bras croisés sur la poitrine. Roule lentement entre les omoplates.','foam roll upper back',1,'1–2 min'],
+['Mobilité','Rouleau de massage des aisselles|Armpit foam rolling','Allongé sur le côté, rouleau sous le flanc près de l’aisselle (grand dorsal), bras tendu au-dessus de la tête. Roule doucement.','lat foam rolling',1,'1 min par côté'],
+['Mobilité','Rouleau de massage de la colonne|Spine foam rolling','Rouleau en travers sous le dos, mains derrière la tête. Roule du haut vers le milieu du dos, sans écraser le bas du dos.','spine foam rolling thoracic',1,'1–2 min'],
+['Mobilité','Rouleau bandelette ilio-tibiale|IT-band foam rolling','Sur le côté, rouleau sous l’extérieur de la cuisse. Roule de la hanche vers le genou, l’autre pied au sol pour moduler la pression.','IT band foam rolling',1,'1 min par jambe'],
+['Mobilité','Rouleau des adducteurs|Adductor foam rolling','À plat ventre, une jambe repliée sur le côté, rouleau sous l’intérieur de la cuisse. Roule doucement.','adductor foam rolling',1,'1 min par jambe'],
+['Mobilité','Rouleau du piriforme|Piriformis foam rolling','Assis sur le rouleau, cheville sur le genou opposé, penche-toi vers le côté de la jambe croisée et roule sur la fesse.','piriformis foam rolling',1,'1 min par côté'],
+['Mobilité','Inclinaisons latérales|Side leans','Debout, jambes écartées, une main sur la hanche, l’autre bras au-dessus de la tête. Incline le buste sur le côté, puis alterne.','side leans mobility',1,'2 × 8 par côté'],
+['Étirements','Étirement de la coiffe des rotateurs|Rotator cuff stretch','Coude plié à 90° contre le flanc. Avec l’autre main (ou un cadre de porte), tourne doucement l’avant-bras vers l’extérieur et l’intérieur.','rotator cuff stretch',1,'2 × 30 s par côté'],
+['Étirements','Étirement poitrine et épaules|Chest and shoulder stretch','Debout, mains jointes derrière le dos, bras tendus. Soulève les mains en ouvrant la poitrine.','chest and shoulder stretch',1,'2 × 30 s'],
+['Étirements','Étirement statique|Static stretch','Prends une position d’étirement et tiens-la sans bouger, jusqu’à une tension légère (sans douleur). Respire calmement.','static stretching technique',1,'20–30 s par position'],
+['Étirements','Étirement du haut du dos|Upper back stretch','Mains jointes devant toi, bras tendus. Arrondis le haut du dos en poussant les mains vers l’avant.','upper back stretch',1,'2 × 30 s'],
+['Étirements','Étirement de la poitrine|Chest stretch','Main à plat contre un mur, bras tendu à hauteur d’épaule. Tourne lentement le buste à l’opposé.','wall chest stretch',1,'2 × 30 s par côté'],
+['Étirements','Étirement avant-bras et poignets|Forearm and wrist stretch','Bras tendu, paume vers l’avant : tire les doigts vers toi avec l’autre main. Puis paume vers le bas, tire les doigts vers le bas.','forearm wrist stretch',1,'2 × 20–30 s par côté'],
+['Étirements','Étirement latéral debout|Standing side stretch','Debout, un bras au-dessus de la tête. Incline le buste du côté opposé, sans te pencher vers l’avant.','standing side stretch',1,'2 × 30 s par côté'],
+['Étirements','Étirement cobra|Cobra stretch','À plat ventre, mains sous les épaules. Pousse pour lever le buste en gardant le bassin au sol, regard devant.','cobra stretch',1,'2 × 20–30 s'],
+['Étirements','Étirement écart|Straddle stretch','Assis, jambes écartées, dos plat. Penche le buste vers l’avant en partant des hanches.','seated straddle stretch',1,'2 × 30–60 s'],
+['Étirements','Étirement des adducteurs|Groin stretch','Assis, plantes des pieds jointes, genoux vers le sol. Penche-toi légèrement vers l’avant, dos droit.','butterfly groin stretch',1,'2 × 30–60 s'],
+['Étirements','Étirement des fessiers|Glute stretch','Sur le dos, cheville sur le genou opposé. Tire la cuisse vers la poitrine.','glute stretch lying',1,'2 × 30 s par côté'],
+['Étirements','Étirement des mollets|Calf stretch','Mains contre un mur, une jambe tendue derrière, talon au sol. Avance les hanches vers le mur.','calf stretch wall',1,'2 × 30 s par jambe'],
+['Poussée','Pompes larges|Wide-grip push-up','Mains bien plus larges que les épaules, corps gainé. Descends la poitrine entre les mains, puis repousse. Sollicite davantage les pectoraux.','wide grip push up',2,'3 × 8–15 reps'],
+['Poussée','Pompes serrées|Close-grip push-up','Mains rapprochées (largeur d’épaules ou moins), coudes le long du corps. Plus de triceps.','close grip push up',2,'3 × 8–12 reps'],
+['Poussée','Pompes profondes|Deep push-up','Mains sur deux supports surélevés (livres, parallettes). Descends la poitrine sous le niveau des mains pour une plus grande amplitude.','deep push up',2,'3 × 6–12 reps'],
+['Poussée','Pompes contre le mur|Wall push-up','Debout face au mur, mains à hauteur d’épaules. Plie les bras pour approcher la poitrine, puis repousse. Idéal pour débuter.','wall push up',1,'3 × 10–20 reps'],
+['Poussée','Pompes sur le bout des doigts|Fingertip push-up','Pompe standard en appui sur le bout des doigts. Renforce les doigts et les poignets ; progresse doucement.','fingertip push up',2,'3 × 5–10 reps'],
+['Poussée','Pompes sur les poignets|Wrist push-up','Variante qui sollicite surtout les poignets (appui différent de la paume). Va très progressivement et arrête en cas de douleur. À compléter selon ton livre.','wrist push up',2,'3 × 5–10 reps'],
+['Poussée','Pompes Lalanne|Lalanne push-up','Variante avancée de pompe popularisée par Jack LaLanne. À compléter selon ton livre.','jack lalanne push up',3,'3 × 5–10 reps'],
+['Poussée','Pompes à un bras|One-arm push-up','Pieds écartés pour l’équilibre, une main dans le dos. Descends et repousse avec un seul bras, hanches carrées.','one arm push up progression',3,'3 × 3–6 reps par bras'],
+['Poussée','Pompes à un bras, une jambe|One-arm one-leg push-up','Pompe à un bras avec la jambe opposée levée. Demande beaucoup de gainage et d’équilibre.','one arm one leg push up',3,'3 × 2–5 reps par côté'],
+['Poussée','Pompes Superman|Superman push-up','Pompe explosive : décolle mains et pieds du sol, bras et jambes tendus comme Superman, puis réceptionne en pompe.','superman push up',3,'3 × 3–6 reps'],
+['Poussée','Pompes Spider|Spider push-up','Pendant la descente, amène un genou vers le coude du même côté, puis repousse. Alterne les côtés.','spider push up',2,'3 × 6–10 reps par côté'],
+['Poussée','Pompes avec claquement|Clap push-up','Pousse assez fort pour décoller les mains, frappe dans tes mains puis réceptionne avec les coudes souples.','clap push up',3,'3 × 4–8 reps'],
+['Poussée','Pompes claquement dans le dos|Back-clap push-up','Pompe explosive : décolle et frappe les mains derrière le dos, puis réceptionne. Maîtrise d’abord le claquement simple.','back clap push up',3,'3 × 3–5 reps'],
+['Poussée','Pompes double claquement|Double-clap push-up','Pompe explosive avec deux claquements pendant la phase aérienne. Impose beaucoup de hauteur.','double clap push up',3,'3 × 2–5 reps'],
+['Poussée','Pompes triple claquement|Triple-clap push-up','Pompe explosive avec trois claquements en l’air. Très avancé.','triple clap push up',3,'3 × 1–3 reps'],
+['Dos','Traction négative en supination|Negative chin-up','Pars menton au-dessus de la barre, paumes vers toi, puis descends en 3 à 5 secondes jusqu’aux bras tendus.','negative chin up',1,'3 × 3–5 reps (descente de 3–5 s)'],
+['Dos','Maintien statique en supination|Chin-up static hold','Tiens la position haute du chin-up, menton au-dessus de la barre, coudes fléchis.','chin up static hold',1,'3 × 10–20 s'],
+['Dos','Tractions prise large|Wide-grip pull-up','Mains nettement plus larges que les épaules. Tire jusqu’à ce que le menton passe la barre. Plus de grand dorsal.','wide grip pull up',2,'3 × 4–8 reps'],
+['Dos','Tractions prise serrée|Close-grip pull-up','Mains rapprochées, plus étroites que les épaules. Tire la poitrine vers la barre.','close grip pull up',2,'3 × 5–8 reps'],
+['Dos','Tractions nuque|Behind-the-neck pull-up','Prise large, tire pour amener l’arrière de la tête à la barre. Demande de bonnes épaules ; évite si tu ressens une gêne.','behind the neck pull up',3,'3 × 3–6 reps'],
+['Dos','Tractions en ligne|In-line pull-up','Mains l’une devant l’autre sur la barre, alignées. Tire en gardant le corps droit, tête sur le côté de la barre.','in line pull up',3,'3 × 3–6 reps'],
+['Dos','Tractions grimpeur|Rock-climber pull-up','Prise large. Tire vers une main en gardant l’autre bras presque tendu, puis alterne : étape vers la traction à un bras.','rock climber pull up',3,'3 × 3–6 reps par côté'],
+['Dos','Tractions en L|L pull-up','Jambes tendues à l’horizontale (position en L) pendant toute la traction. Gainage intense.','L pull up',3,'3 × 3–6 reps'],
+['Dos','Tractions horizontales|Horizontal pull-up','Variante où le corps est tiré vers l’horizontale en gardant les jambes devant. À compléter selon ton livre.','horizontal pull up',3,'3 × 3–6 reps'],
+['Dos','Tractions sur les doigts|Finger pull-up','Traction en s’agrippant du bout des doigts. Renforce fortement la prise ; progresse avec prudence.','finger pull up',3,'3 × 2–5 reps'],
+['Dos','Tractions à la corde / serviette|Rope/towel pull-up','Traction en tenant une corde ou deux serviettes passées sur la barre. Grip très sollicité.','towel pull up',3,'3 × 3–6 reps'],
+['Dos','Tractions avec claquement|Clap pull-up','Traction explosive, lâche la barre en haut pour frapper dans les mains, puis rattrape la barre.','clap pull up',3,'3 × 2–4 reps'],
+['Dos','Tractions typewriter|Typewriter pull-up','En haut de la traction, déplace le corps latéralement d’une main à l’autre en gardant les bras tendus sur le côté.','typewriter pull up',3,'3 × 2–4 allers-retours'],
+['Dos','Tractions lestées|Weighted pull-up','Traction classique avec une charge (ceinture ou sac). Augmente le poids progressivement.','weighted pull up',3,'4 × 3–6 reps'],
+['Dos','Traction à un bras aidée des doigts|Finger-assisted one-arm pull-up','Traction à un bras avec l’autre main qui tient seulement quelques doigts sur le poignet ou l’avant-bras.','assisted one arm pull up',3,'3 × 2–4 reps par bras'],
+['Dos','Traction à un bras avec corde / serviette|Rope/towel-assisted one-arm pull-up','Une main sur la barre, l’autre sur une corde ou serviette qui aide. Réduis l’aide au fil du temps.','one arm pull up rope assisted',3,'3 × 2–4 reps par bras'],
+['Dos','Traction négative à un bras|Negative one-arm pull-up','Monte en t’aidant des deux bras, puis descends en 5 secondes sur un seul bras.','negative one arm pull up',3,'3 × 2–4 reps par bras'],
+['Dos','Maintien statique à un bras|One-arm pull-up static hold','Tiens la position haute de la traction à un bras, menton au niveau de la barre.','one arm pull up hold',3,'3 × 3–8 s par bras'],
+['Dos','Traction à un bras|One-arm pull-up','Traction complète sur un seul bras, l’autre main libre. Demande beaucoup de préparation.','one arm pull up',3,'3 × 1–3 reps par bras'],
+['Dips','Dips sur boîtes|Box dips','Mains sur deux boîtes ou chaises de chaque côté du corps, pieds au sol. Descends à 90° aux coudes puis remonte.','box dips',1,'3 × 8–15 reps'],
+['Dips','Dips triceps|Triceps dips','Sur barres, buste bien vertical, coudes serrés le long du corps. Cible surtout les triceps.','triceps dips',2,'3 × 6–12 reps'],
+['Dips','Dips avant|Front dip','Sur barres, penche le buste vers l’avant pour mettre l’accent sur la poitrine. À compléter selon ton livre.','chest dips',2,'3 × 5–10 reps'],
+['Muscle-ups','Muscle-up en fausse prise|False-grip muscle-up','Poignets posés sur la barre (fausse prise), ce qui facilite la transition. Tire haut, bascule au-dessus puis fais le dip.','false grip muscle up',3,'5 × 1–3 reps'],
+['Skills','Poirier sur parallettes|Parallette handstand','Poirier sur parallettes : plus d’amplitude pour les poignets et préparation aux pompes en poirier.','parallette handstand',3,'4 × 10–20 s'],
+['Skills','Pompes à 90°|90-degree push-up','Du poirier sur parallettes, descends jusqu’à l’horizontale (épaules devant les mains), puis repousse jusqu’au poirier.','90 degree push up',3,'3 × 1–3 reps'],
+['Leviers','Planche complète|Full planche','Appui sur les mains, corps tendu et horizontal, pieds en l’air. Progresse depuis la planche genoux repliés.','full planche progression',3,'5 × 3–8 s'],
+['Leviers','Drapeau avant|Front lever','Suspendu à la barre, corps tendu à l’horizontale face vers le haut, bras tendus. Progresse depuis le tuck.','front lever',3,'5 × 3–8 s'],
+['Leviers','Drapeau arrière|Back lever','Suspendu, corps tendu à l’horizontale face vers le bas, bras tendus derrière. Passe par la position « skin the cat » d’abord.','back lever',3,'5 × 3–8 s'],
+['Leviers','Demi-drapeau|Half lever','Position intermédiaire entre le tuck et le lever complet, jambes partiellement étendues. À compléter selon ton livre.','half front lever',3,'5 × 5–8 s'],
+['Leviers','Drapeau humain|Human flag','Corps à l’horizontale tenu sur un poteau vertical : une main pousse, l’autre tire. Étape préliminaire : drapeau genoux repliés.','human flag',3,'5 × 3–8 s par côté'],
+['Abdos / Gainage','V-up|V-up','Allongé, bras au-dessus de la tête. Monte en même temps jambes et buste tendus pour toucher les pieds en V, puis redescends.','v up exercise',2,'3 × 8–12 reps'],
+['Abdos / Gainage','Planche allongée|Extended plank','Position de planche avec les mains avancées (plus loin que les épaules). Gainage plus intense.','extended plank',2,'3 × 15–30 s'],
+['Relevés de jambes','Relevés de genoux suspendu|Hanging knee raise','Suspendu à la barre, monte les genoux vers la poitrine sans élan, puis redescends lentement.','hanging knee raise',1,'3 × 8–12 reps'],
+['Relevés de jambes','Essuie-glaces|Window wipers','Suspendu, jambes tendues levées vers la barre. Fais pivoter les jambes d’un côté à l’autre comme un essuie-glace.','window wipers',3,'3 × 4–8 reps par côté'],
+['Jambes','Squat sur une jambe|Single-leg squat','Descends sur une jambe, l’autre tendue ou pliée devant. Commence avec une boîte ou un support pour limiter la profondeur.','single leg squat',2,'3 × 4–8 reps par jambe'],
+['Jambes','Curl des ischio-jambiers|Hamstring curl','Allongé sur le dos, pieds sur une serviette (ou un support). Lève le bassin et fais glisser les talons vers les fesses, puis repars.','hamstring curl bodyweight',2,'3 × 8–12 reps']
+];
+X.forEach(function(x){var k=x[1].split('|')[0];D.push([x[0],k,x[2],x[3]]);L[k]=[x[4],x[5]];NM[k]=x[1]});
+D.forEach(function(e){if(e[1]==='Muscle-up')e[0]='Muscle-ups';else if(e[1]==='Front lever (tuck)'||e[1]==='Planche (tuck)')e[0]='Leviers';else if(e[1]==='Relevés de jambes suspendu')e[0]='Relevés de jambes'});
+D.sort(function(a,b){return ord.indexOf(a[0])-ord.indexOf(b[0])});
 function nm(k){return (NM[k]||k).replace('|',' / ')}
 function nh(k){var a=(NM[k]||k+'|').split('|');return esc(a[0])+(a[1]?'<small>'+esc(a[1])+'</small>':'')}
-POOL.skl=['Skills'];TYPES['Full body'].unshift('skl');TYPES['Haut du corps'].unshift('skl');SEC[2][1].push('skl');
+POOL.skl=['Skills','Muscle-ups','Leviers'];POOL.abs=['Abdos / Gainage','Relevés de jambes'];TYPES['Full body'].unshift('skl');TYPES['Haut du corps'].unshift('skl');SEC[2][1].push('skl');
 var TG={haut:{mob:['Shoulder dislocates','Rotations thoraciques','Mobilité des poignets'],etr:['Pectoraux au cadre de porte','Triceps / épaules']},bas:{mob:['Hip 90/90','Squat profond tenu','World’s greatest stretch'],etr:['Ischio-jambiers','Fléchisseurs de hanche','Quadriceps','Pigeon']}};
+TG.haut.mob.push('Rouleau de massage des omoplates','Rouleau de massage des aisselles','Rouleau de massage de la colonne');TG.haut.etr.push('Étirement poitrine et épaules','Étirement avant-bras et poignets','Étirement du haut du dos','Étirement de la coiffe des rotateurs');TG.bas.mob.push('Rouleau bandelette ilio-tibiale','Rouleau des adducteurs','Rouleau du piriforme','Cercles de genoux');TG.bas.etr.push('Étirement écart','Étirement des adducteurs','Étirement des fessiers','Étirement des mollets');
 var TGT={'Full body':['haut','bas'],'Haut du corps':['haut'],'Bas du corps':['bas']};
+var PR={dyn:[['Force','4–5 × 3–6','2–3 min'],['Hypertrophie','3–4 × 8–12','60–90 s'],['Endurance','2–3 × 15–25','30–60 s']],iso:[['Force','4–5 × 5–15 s','2 min'],['Hypertrophie','3–4 × 15–30 s','60–90 s'],['Endurance','2–3 × 30–60 s','30–60 s']],sk:[['Force','5 × 1–3 reps ou 5–10 s','2–3 min'],['Hypertrophie','3–4 × 3–6 reps ou 10–20 s*','90 s'],['Endurance','2–3 × 6–10 reps ou 20–40 s*','60 s']]};
+function prof(e){var c=e[0];if(/^(Échauffement|Mobilité|Étirements)$/.test(c))return '';var r=(L[e[1]]||[1,''])[1]||'';var k=(c==='Skills'||c==='Leviers'||c==='Muscle-ups')?'sk':(/ s( |$)/.test(r)?'iso':'dyn');var u=(r.match(/par (jambe|côté)/)||[''])[0];u=u?' '+u:'';var h='<div class="tw"><table class="prof"><tr><th>Objectif</th><th>Séries × reps</th><th>Repos</th></tr>'+PR[k].map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+(k==='dyn'?u:'')+'</td><td>'+x[2]+'</td></tr>'}).join('')+'</table></div><p class="muted">'+(k==='sk'?'* Pour ces deux objectifs, choisis une variante plus facile.':'Si tu n’atteins pas le bas de la fourchette, passe à la variante précédente.')+'</p>';return h}
+var G=[
+['Force','3–5 séries','1–6 reps (ou 5–15 s en tenue)','2-0-X-0 : descente contrôlée de 2 s, montée la plus rapide possible','2–4 min','Une charge élevée avec peu de reps et un repos complet te permettent de recruter un maximum de fibres à chaque série, avec une technique propre.','Tu veux gagner en force pure : premières tractions, dips, variantes avancées.'],
+['Hypertrophie','3–4 séries','6–12 reps (ou 15–30 s en tenue)','3-1-1-0 : descente lente de 3 s, pause de 1 s en bas, montée en 1 s','60–120 s','La tension prolongée sur le muscle et une fatigue locale, proche de l’échec (1–3 reps en réserve), sont les principaux moteurs de la croissance musculaire.','Tu veux plus de volume musculaire : choisis une variante où tu fais 8–12 reps propres.'],
+['Endurance musculaire','2–4 séries','15–30 reps (ou 30–60 s en tenue)','1-0-1-0 : rythme régulier et fluide','30–60 s','Beaucoup de reps avec un repos court habituent le muscle à répéter l’effort et à tolérer la fatigue.','Tu veux tenir plus longtemps ou améliorer ton endurance : choisis une variante facile.'],
+['Isométrie (tenues)','3–5 séries','5–30 s selon la difficulté','Corps immobile et aligné, respiration continue','60–120 s','Tenir une position développe la force dans une posture précise et le contrôle du corps. On arrête la série dès que le placement se dégrade.','Planche, L-sit, dead hang, hollow body.'],
+['Technique / skills','4–8 séries courtes','1–3 reps ou 5–15 s','Propre et contrôlé, jamais à l’échec','1–2 min','La technique se construit frais, avec beaucoup de répétitions de qualité plutôt qu’en fatigue : place ces exercices en début de séance.','Poirier, muscle-up, leviers, grenouille.']
+];
+var H=[['Bases à connaître',[
+['Lire un tempo','<p>Le tempo s’écrit avec 4 chiffres : descente – pause en bas – montée – pause en haut, en secondes.</p><p>Exemple : <b>3-1-1-0</b> = descente de 3 s, pause de 1 s en bas, montée en 1 s, aucune pause en haut. <b>X</b> = montée aussi rapide que possible, en gardant le contrôle.</p>'],
+['Reps en réserve (RIR)','<p>Le RIR est le nombre de reps que tu pourrais encore faire proprement. RIR 0 = échec.</p><ul><li>Force : 2–3 reps en réserve, la qualité prime.</li><li>Hypertrophie : 1–3 reps en réserve, surtout sur les dernières séries.</li><li>Endurance : 1–3 reps en réserve ; la difficulté vient de la durée.</li><li>Skills : jamais à l’échec.</li></ul><p>Débutant : reste à 2–3 reps en réserve. L’échec complet fatigue beaucoup et dégrade la technique.</p>'],
+['Repos et durée d’une séance','<ul><li>Entre les séries : voir le repos de ton objectif (30 s à 4 min).</li><li>Entre deux exercices : prends le repos de la dernière série. Pour deux exercices qui ne sollicitent pas les mêmes muscles (pompes puis rows), tu peux alterner les séries pour gagner du temps.</li><li>Durée totale : échauffement 3–5 min, mobilité 3–5 min, travail principal 25–35 min, étirements 5 min.</li></ul>'],
+['Ordre dans une séance','<ol><li>Échauffement et mobilité</li><li>Skills / technique (tu es frais)</li><li>Exercices de force, les plus difficiles d’abord</li><li>Hypertrophie / endurance</li><li>Gainage</li><li>Étirements</li></ol>'],
+['Échauffement, mobilité, étirements','<ul><li>Échauffement : 3–5 min de cardio léger, puis 1–2 séries légères du premier exercice.</li><li>Mobilité : 1–2 séries de 8–10 reps ou 30–60 s par mouvement, ciblée sur ce que tu travailles.</li><li>Étirements : en fin de séance, 2 × 30–45 s par muscle, sans douleur.</li></ul>']
+]],['Guide de progression',[
+['1. Dans l’exercice : la double progression','<p>Choisis une fourchette de reps (ex. 3 × 6–10). Reste sur le même exercice et ajoute des reps de séance en séance. Quand tu atteins le haut de la fourchette sur toutes les séries, avec 2 reps en réserve, tu passes à l’étape suivante.</p><p>Ordre conseillé : <b>plus de reps</b>, puis <b>une série de plus</b> (jusqu’à 4–5), puis <b>une variante plus difficile</b> (retour au bas de la fourchette).</p>'],
+['2. L’exécution : rendre l’exercice plus dur','<p>Avant de changer d’exercice, tu peux durcir le même mouvement :</p><ul><li>Descente plus lente (3–5 s)</li><li>Pause de 1–2 s en bas</li><li>Amplitude complète</li><li>Version unilatérale ou appuis moins stables</li><li>Repos plus court (surtout pour l’endurance)</li><li>Lest, quand l’exercice devient trop facile</li></ul>'],
+['3. Passer à l’exercice suivant','<p><b>Tu avances</b> quand tu fais 3 séries au haut de la fourchette, sur 2 séances de suite, avec 2 reps en réserve et sans compensation (cambrure, élan, amplitude réduite). Pour les tenues : 3 × 30 s (skills : 3 × 20 s).</p><p><b>Tu restes</b> si tu es dans la fourchette. <b>Tu recules</b> d’une variante si tu tombes sous le bas de la fourchette 3 séances de suite.</p><p>Exemples de chaînes sur ce site :</p><ul><li>Pompes inclinées → standard → déclinées ou archer → pseudo planche</li><li>Rows australiens → négatives de tractions → tractions</li><li>Squat → fentes → squat bulgare → pistol squat</li><li>Dips sur banc → dips aux barres parallèles</li></ul>'],
+['4. Semaine type (2 jours) et décharge','<p>Deux séances Full body avec au moins 48 h entre les deux (ex. lundi et jeudi) :</p><ul><li>Séance A : priorité à la force (3–6 reps) et aux skills.</li><li>Séance B : priorité à l’hypertrophie (8–12 reps), plus un peu d’endurance.</li></ul><p><b>Décharge</b> : toutes les 4–6 semaines, ou si tu stagnes ou es très fatigué, fais une semaine avec la moitié des séries, loin de l’échec.</p>']
+]]];
+function renderGuide(){var h='<h2>Choisir selon l’objectif</h2><p class="muted">Touche un objectif pour voir les paramètres et pourquoi.</p>';G.forEach(function(g){h+='<details><summary><span>'+g[0]+'</span></summary><div class="body"><p><b>Séries :</b> '+g[1]+'</p><p><b>Reps / durée :</b> '+g[2]+'</p><p><b>Tempo :</b> '+g[3]+'</p><p><b>Repos :</b> '+g[4]+'</p><p class="rx"><b>Pourquoi :</b> '+g[5]+'</p><p><b>Choisis-le si :</b> '+g[6]+'</p></div></details>'});H.forEach(function(s){h+='<h2>'+s[0]+'</h2>'+s[1].map(function(d){return '<details><summary><span>'+d[0]+'</span></summary><div class="body">'+d[1]+'</div></details>'}).join('')});document.getElementById('guide').innerHTML=h}
 qEl.oninput=render;render();
 </script>
 </body>
