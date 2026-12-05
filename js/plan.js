@@ -1,18 +1,39 @@
-// Onglet « Ma séance » : composer, remplacer, sauvegarder et copier une séance.
+// Onglet « Ma séance » : composer, remplacer, cocher, sauvegarder et copier une séance.
 import { esc, copyText } from "./util.js";
 import { data, LEVELS, byName, displayName } from "./data.js";
 import { exerciseCard } from "./card.js";
 import { generate, replaceAt } from "./generator.js";
-import { loadSessions, saveSessions } from "./storage.js";
+import { loadSessions, saveSessions, loadCurrent, saveCurrent } from "./storage.js";
 
 const planEl = document.getElementById("plan");
 let ses = null;
 let level = 2;
 let type = "Full body";
+let done = []; // index des exercices cochés
 
-function regenerate(avoid) { ses = generate(type, level, avoid); }
+/** Mémorise la séance en cours pour la retrouver après un rechargement. */
+function persist() { saveCurrent({ t: type, l: level, it: ses, done }); }
 
-export function hasSession() { return !!ses; }
+function regenerate(avoid) {
+  ses = generate(type, level, avoid);
+  done = [];
+  persist();
+}
+
+/** Reprend la séance en cours si elle existe. */
+function restore() {
+  const cur = loadCurrent();
+  if (!cur || !Array.isArray(cur.it) || !data.generator.sessionTypes[cur.t]) return false;
+  const it = cur.it.filter((x) => byName(x.n));
+  if (!it.length) return false;
+  type = cur.t;
+  level = cur.l;
+  ses = it;
+  done = Array.isArray(cur.done) ? cur.done.filter((i) => i < it.length) : [];
+  return true;
+}
+
+export function hasSession() { return !!ses || restore(); }
 export function newSession() { regenerate(); }
 
 function sessionText() {
@@ -39,14 +60,24 @@ function sessionHTML() {
       const e = byName(it.n);
       if (!e) return;
       if (!any) { h += "<h2>" + sec.title + "</h2>"; any = true; }
-      h += exerciseCard(e, ' <button class="btn" data-i="' + i + '" aria-label="Remplacer ' + esc(e.name) + '">↻ Remplacer</button>');
+      const isDone = done.indexOf(i) >= 0;
+      h += '<div class="item' + (isDone ? " fait" : "") + '">' +
+        '<input type="checkbox" class="check" data-d="' + i + '"' + (isDone ? " checked" : "") +
+        ' aria-label="Fait : ' + esc(e.name) + '">' +
+        exerciseCard(e, ' <button class="btn" data-i="' + i + '" aria-label="Remplacer ' + esc(e.name) + '">↻ Remplacer</button>', true) +
+        "</div>";
     });
   });
   return h;
 }
 
+function progressText() {
+  return done.length + "/" + ses.length + " fait" + (done.length > 1 ? "s" : "");
+}
+
 export function renderPlan(msg) {
-  let h = '<h2>Composer ma séance</h2><p class="muted">À 2 séances par semaine, un type Full body avec 2 jours de repos entre les deux est un bon point de départ. Le générateur garde l’équilibre : autant de tirage que de poussée, un tirage vertical et un horizontal, un squat et un exercice de chaîne postérieure, et au plus un exercice très sollicitant pour les épaules (dips, poirier, skills, leviers, pompes à un bras) par séance. Les séances de haut du corps incluent 2 exercices de santé des épaules.</p>';
+  let h = '<h2>Composer ma séance</h2>';
+  h += '<details class="info"><summary><span>Comment le générateur compose la séance</span></summary><div class="body"><p>À 2 séances par semaine, un type Full body avec 2 jours de repos entre les deux est un bon point de départ. Le générateur garde l’équilibre : autant de tirage que de poussée, un tirage vertical et un horizontal, un squat et un exercice de chaîne postérieure, et au plus un exercice très sollicitant pour les épaules (dips, poirier, skills, leviers, pompes à un bras) par séance. Les séances de haut du corps incluent 2 exercices de santé des épaules.</p><p>Coche chaque exercice une fois terminé : la séance en cours et tes cases restent en mémoire si tu fermes la page.</p></div></details>';
   h += '<div class="form"><label>Type <select id="pt">' +
     Object.keys(data.generator.sessionTypes).map((k) => "<option" + (k === type ? " selected" : "") + ">" + k + "</option>").join("") +
     "</select></label>";
@@ -56,7 +87,10 @@ export function renderPlan(msg) {
   h += '<button class="btn" id="pg"><span aria-hidden="true">🎲 </span>Générer</button></div>';
   if (ses) {
     h += sessionHTML() +
-      '<div class="form"><button class="btn" id="pb"><span aria-hidden="true">🔀 </span>Séance B différente</button><button class="btn" id="ps"><span aria-hidden="true">💾 </span>Sauvegarder</button><button class="btn" id="pc"><span aria-hidden="true">📋 </span>Copier</button></div>' +
+      '<div class="actions"><span class="progress" id="prog">' + progressText() + '</span>' +
+      '<button class="btn" id="ps">Sauvegarder</button>' +
+      '<button class="btn" id="pc">Copier</button>' +
+      '<button class="btn" id="pb" aria-label="Générer une séance B différente">Séance B</button></div>' +
       '<p class="muted" role="status">' + (msg || "") + "</p>";
   }
   const saved = loadSessions();
@@ -69,8 +103,17 @@ export function renderPlan(msg) {
 
 export function initPlan() {
   planEl.onchange = (ev) => {
-    if (ev.target.id === "pt") type = ev.target.value;
-    if (ev.target.id === "pl") level = +ev.target.value;
+    const t = ev.target;
+    if (t.id === "pt") type = t.value;
+    if (t.id === "pl") level = +t.value;
+    if (t.classList.contains("check")) {
+      const i = +t.dataset.d;
+      done = done.filter((x) => x !== i);
+      if (t.checked) done.push(i);
+      t.closest(".item").classList.toggle("fait", t.checked);
+      document.getElementById("prog").textContent = progressText();
+      persist();
+    }
   };
   planEl.onclick = (ev) => {
     const b = ev.target.closest("button");
@@ -91,15 +134,22 @@ export function initPlan() {
         if (st) st.textContent = "Séance copiée dans le presse-papier.";
       });
     } else if (b.dataset.i) {
-      if (replaceAt(ses, +b.dataset.i, level)) renderPlan();
-      else b.textContent = "Aucune alternative";
+      const i = +b.dataset.i;
+      if (replaceAt(ses, i, level)) {
+        done = done.filter((x) => x !== i);
+        persist();
+        renderPlan();
+      } else b.textContent = "Aucune alternative";
     } else if (b.dataset.o) {
       const f = loadSessions().filter((x) => String(x.id) === b.dataset.o)[0];
       if (f) {
         type = f.t;
         level = f.l;
         ses = f.it.filter((it) => byName(it.n));
+        done = [];
+        persist();
         renderPlan();
+        window.scrollTo(0, 0);
       }
     } else if (b.dataset.x) {
       saveSessions(loadSessions().filter((x) => String(x.id) !== b.dataset.x));
