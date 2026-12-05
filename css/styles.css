@@ -49,10 +49,24 @@ body {
 header { padding: 20px 16px 8px; max-width: 760px; margin: auto; }
 h1 { margin: 0 0 4px; font-size: 1.6rem; }
 header p { margin: 0; color: var(--muted); }
-.tabs { display: flex; gap: 8px; margin-top: 12px; }
+/* Barre d'onglets fixée en bas de l'écran (au pouce) ; en haut sur grand écran. */
+.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  display: flex; gap: 4px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  background: var(--card); border-top: 1px solid var(--line);
+}
 .tab {
-  flex: 1; padding: 10px; border: 1px solid var(--line); background: var(--card);
-  color: var(--text); border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer;
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  min-height: 52px; padding: 6px 4px; border: 0; border-radius: 10px;
+  background: transparent; color: var(--muted); font: inherit; font-size: .78rem; font-weight: 600; cursor: pointer;
+}
+.tab svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 900px) {
+  .tabs { position: static; padding: 0; margin-top: 12px; background: none; border: 0; gap: 8px; }
+  .tab { flex-direction: row; justify-content: center; gap: 8px; min-height: 44px; font-size: 1rem; border: 1px solid var(--line); background: var(--card); color: var(--text); }
+  .tab svg { width: 20px; height: 20px; }
+  body { padding-bottom: 0; }
 }
 .tab.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
