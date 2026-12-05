@@ -26,6 +26,6 @@ export function profileHTML(e) {
   const note = kind === "sk"
     ? "* Pour ces deux objectifs, choisis une variante plus facile."
     : "Si tu n’atteins pas le bas de la fourchette, passe à la variante précédente.";
-  return '<div class="tw"><table class="prof"><tr><th>Objectif</th><th>Séries × reps</th><th>Repos</th></tr>' +
+  return '<div class="tw"><table class="prof"><tr><th scope="col">Objectif</th><th scope="col">Séries × reps</th><th scope="col">Repos</th></tr>' +
     rows + '</table></div><p class="muted">' + note + "</p>";
 }

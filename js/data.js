@@ -51,5 +51,5 @@ export function displayName(id) {
 export function nameHTML(id) {
   const e = byId.get(id);
   if (!e) return esc(id);
-  return esc(e.name) + (e.nameEn ? "<small>" + esc(e.nameEn) + "</small>" : "");
+  return esc(e.name) + (e.nameEn ? '<small lang="en">' + esc(e.nameEn) + "</small>" : "");
 }

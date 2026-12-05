@@ -9,6 +9,6 @@ export function exerciseCard(e, extra = "") {
   const suggestion = prof ? "" : (e.prescription ? '<p class="rx"><b>Suggestion :</b> ' + esc(e.prescription) + "</p>" : "");
   return "<details><summary><span>" + nameHTML(e.id) + '</span><span class="lvl l' + e.level + '">' + LEVELS[e.level] +
     '</span></summary><div class="body"><p>' + esc(e.description) + "</p>" + suggestion + prof +
-    '<a class="vid" href="' + videoUrl(e.video) + '" target="_blank" rel="noopener">▶ Voir une vidéo</a>' + extra +
+    '<a class="vid" href="' + videoUrl(e.video) + '" target="_blank" rel="noopener"><span aria-hidden="true">▶ </span>Voir une vidéo<span class="sr-only"> (YouTube, nouvel onglet)</span></a>' + extra +
     "</div></details>";
 }

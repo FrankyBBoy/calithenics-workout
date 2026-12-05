@@ -39,7 +39,7 @@ function sessionHTML() {
       const e = byName(it.n);
       if (!e) return;
       if (!any) { h += "<h2>" + sec.title + "</h2>"; any = true; }
-      h += exerciseCard(e, ' <button class="btn" data-i="' + i + '">↻ Remplacer</button>');
+      h += exerciseCard(e, ' <button class="btn" data-i="' + i + '" aria-label="Remplacer ' + esc(e.name) + '">↻ Remplacer</button>');
     });
   });
   return h;
@@ -53,16 +53,16 @@ export function renderPlan(msg) {
   h += '<label>Niveau <select id="pl">' +
     [1, 2, 3].map((i) => '<option value="' + i + '"' + (i === level ? " selected" : "") + ">" + LEVELS[i] + "</option>").join("") +
     "</select></label>";
-  h += '<button class="btn" id="pg">🎲 Générer</button></div>';
+  h += '<button class="btn" id="pg"><span aria-hidden="true">🎲 </span>Générer</button></div>';
   if (ses) {
     h += sessionHTML() +
-      '<div class="form"><button class="btn" id="pb">🔀 Séance B différente</button><button class="btn" id="ps">💾 Sauvegarder</button><button class="btn" id="pc">📋 Copier</button></div>' +
-      (msg ? '<p class="muted">' + msg + "</p>" : "");
+      '<div class="form"><button class="btn" id="pb"><span aria-hidden="true">🔀 </span>Séance B différente</button><button class="btn" id="ps"><span aria-hidden="true">💾 </span>Sauvegarder</button><button class="btn" id="pc"><span aria-hidden="true">📋 </span>Copier</button></div>' +
+      '<p class="muted" role="status">' + (msg || "") + "</p>";
   }
   const saved = loadSessions();
   h += "<h2>Mes séances sauvegardées</h2>" + (saved.length
     ? saved.map((x) => '<div class="saved"><span>' + esc(x.d) + " · " + esc(x.t) + " · " + LEVELS[x.l] +
-        '</span><span><button class="btn" data-o="' + x.id + '">Ouvrir</button> <button class="btn" data-x="' + x.id + '">Supprimer</button></span></div>').join("")
+        '</span><span><button class="btn" data-o="' + x.id + '" aria-label="Ouvrir la séance du ' + esc(x.d) + '">Ouvrir</button> <button class="btn" data-x="' + x.id + '" aria-label="Supprimer la séance du ' + esc(x.d) + '">Supprimer</button></span></div>').join("")
     : '<p class="empty">Aucune séance sauvegardée.</p>');
   planEl.innerHTML = h;
 }
@@ -86,7 +86,10 @@ export function initPlan() {
       regenerate(ses.map((x) => x.n));
       renderPlan("Séance B générée : elle évite les exercices de la séance A. Sauvegarde la A avant si tu veux la garder.");
     } else if (b.id === "pc") {
-      copyText(sessionText(), b);
+      copyText(sessionText(), b, () => {
+        const st = planEl.querySelector('[role="status"]');
+        if (st) st.textContent = "Séance copiée dans le presse-papier.";
+      });
     } else if (b.dataset.i) {
       if (replaceAt(ses, +b.dataset.i, level)) renderPlan();
       else b.textContent = "Aucune alternative";
