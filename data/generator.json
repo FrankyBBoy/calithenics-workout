@@ -1,0 +1,255 @@
+{
+  "warmup": [
+    "ech",
+    "ech",
+    "mob",
+    "mob"
+  ],
+  "cooldown": [
+    "etr",
+    "etr",
+    "etr"
+  ],
+  "sessionTypes": {
+    "Full body": [
+      "sht",
+      "sht",
+      "skl",
+      "push",
+      "push",
+      "dos",
+      "dos",
+      "jam",
+      "jam",
+      "abs"
+    ],
+    "Haut du corps": [
+      "sht",
+      "sht",
+      "skl",
+      "push",
+      "push",
+      "push",
+      "dos",
+      "dos",
+      "dos",
+      "abs"
+    ],
+    "Bas du corps": [
+      "jam",
+      "jam",
+      "jam",
+      "jam",
+      "abs",
+      "abs"
+    ]
+  },
+  "pools": {
+    "ech": [
+      "Échauffement"
+    ],
+    "mob": [
+      "Mobilité"
+    ],
+    "push": [
+      "Poussée",
+      "Épaules",
+      "Dips"
+    ],
+    "dos": [
+      "Dos"
+    ],
+    "jam": [
+      "Jambes"
+    ],
+    "abs": [
+      "Abdos / Gainage",
+      "Relevés de jambes"
+    ],
+    "etr": [
+      "Étirements"
+    ],
+    "skl": [
+      "Skills",
+      "Muscle-ups",
+      "Leviers"
+    ],
+    "sht": [
+      "Santé des épaules",
+      "Échauffement",
+      "Dos"
+    ]
+  },
+  "sections": [
+    {
+      "title": "Échauffement · 3–5 min",
+      "pools": [
+        "ech"
+      ]
+    },
+    {
+      "title": "Mobilité · 3–5 min",
+      "pools": [
+        "mob"
+      ]
+    },
+    {
+      "title": "Santé des épaules · 3–5 min",
+      "pools": [
+        "sht"
+      ]
+    },
+    {
+      "title": "Travail principal · 25–35 min",
+      "pools": [
+        "push",
+        "dos",
+        "jam",
+        "abs",
+        "skl"
+      ]
+    },
+    {
+      "title": "Étirements · 5 min",
+      "pools": [
+        "etr"
+      ]
+    }
+  ],
+  "slotPatterns": {
+    "push": [
+      "b",
+      "x",
+      "x"
+    ],
+    "dos": [
+      "v",
+      "h",
+      "x"
+    ],
+    "jam": [
+      "q",
+      "c",
+      "q",
+      "m"
+    ],
+    "sht": [
+      "a",
+      "b"
+    ]
+  },
+  "heavy": {
+    "categories": [
+      "Dips",
+      "Épaules",
+      "Skills",
+      "Muscle-ups",
+      "Leviers"
+    ],
+    "exceptions": [
+      "Grenouille"
+    ],
+    "exercises": [
+      "Pseudo planche push-ups",
+      "Pompes à un bras",
+      "Pompes à un bras, une jambe",
+      "Pompes avec claquement",
+      "Pompes claquement dans le dos",
+      "Pompes double claquement",
+      "Pompes triple claquement"
+    ]
+  },
+  "pull": {
+    "horizontal": [
+      "Rows australiens",
+      "Tractions horizontales"
+    ],
+    "passive": [
+      "Dead hang",
+      "Scapular pulls",
+      "Maintien statique en supination",
+      "Maintien statique à un bras"
+    ]
+  },
+  "legs": {
+    "squat": [
+      "Squat",
+      "Fentes",
+      "Squat bulgare",
+      "Pistol squat",
+      "Squat sur une jambe"
+    ],
+    "hinge": [
+      "Pont fessier",
+      "Nordic curl",
+      "Curl des ischio-jambiers"
+    ],
+    "calf": [
+      "Mollets debout"
+    ]
+  },
+  "shoulder": {
+    "strength": [
+      "Rotations externes à l’élastique",
+      "Face pulls à l’élastique",
+      "Y-T-W au sol"
+    ],
+    "activation": [
+      "Scapular push-ups",
+      "Scapular pulls"
+    ]
+  },
+  "targets": {
+    "haut": {
+      "mob": [
+        "Shoulder dislocates",
+        "Rotations thoraciques",
+        "Mobilité des poignets",
+        "Rouleau de massage des omoplates",
+        "Rouleau de massage des aisselles",
+        "Rouleau de massage de la colonne"
+      ],
+      "etr": [
+        "Pectoraux au cadre de porte",
+        "Triceps / épaules",
+        "Étirement poitrine et épaules",
+        "Étirement avant-bras et poignets",
+        "Étirement du haut du dos",
+        "Étirement de la coiffe des rotateurs"
+      ]
+    },
+    "bas": {
+      "mob": [
+        "Hip 90/90",
+        "Squat profond tenu",
+        "World’s greatest stretch",
+        "Rouleau bandelette ilio-tibiale",
+        "Rouleau des adducteurs",
+        "Rouleau du piriforme",
+        "Cercles de genoux"
+      ],
+      "etr": [
+        "Ischio-jambiers",
+        "Fléchisseurs de hanche",
+        "Quadriceps",
+        "Pigeon",
+        "Étirement écart",
+        "Étirement des adducteurs",
+        "Étirement des fessiers",
+        "Étirement des mollets"
+      ]
+    }
+  },
+  "typeTargets": {
+    "Full body": [
+      "haut",
+      "bas"
+    ],
+    "Haut du corps": [
+      "haut"
+    ],
+    "Bas du corps": [
+      "bas"
+    ]
+  }
+}

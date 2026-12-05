@@ -1,0 +1,135 @@
+/* ---------- Thème (clair par défaut, sombre selon le système) ---------- */
+:root {
+  --bg: #f6f5f1;
+  --card: #fff;
+  --text: #1d1d1b;
+  --muted: #6b6b66;
+  --accent: #1971c2;
+  --on-accent: #fff;
+  --line: #e3e1da;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161615;
+    --card: #212120;
+    --text: #efede6;
+    --muted: #a3a19a;
+    --accent: #74c0fc;
+    --on-accent: #0b2540;
+    --line: #35342f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161615;
+  --card: #212120;
+  --text: #efede6;
+  --muted: #a3a19a;
+  --accent: #74c0fc;
+  --on-accent: #0b2540;
+  --line: #35342f;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ---------- En-tête et onglets ---------- */
+header { padding: 20px 16px 8px; max-width: 760px; margin: auto; }
+h1 { margin: 0 0 4px; font-size: 1.6rem; }
+header p { margin: 0; color: var(--muted); }
+.tabs { display: flex; gap: 8px; margin-top: 12px; }
+.tab {
+  flex: 1; padding: 10px; border: 1px solid var(--line); background: var(--card);
+  color: var(--text); border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer;
+}
+.tab.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+/* ---------- Barre de recherche et filtres ---------- */
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg);
+  padding: 10px 16px; max-width: 760px; margin: auto; z-index: 5;
+}
+input {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--card); color: var(--text); font: inherit;
+}
+.chips { display: flex; gap: 6px; overflow-x: auto; padding: 10px 0 2px; }
+.chip {
+  flex: none; border: 1px solid var(--line); background: var(--card); color: var(--text);
+  border-radius: 99px; padding: 6px 12px; font: inherit; font-size: .9rem; cursor: pointer;
+}
+.chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+/* ---------- Contenu ---------- */
+main { max-width: 760px; margin: auto; padding: 0 16px 40px; }
+h2 { font-size: 1.1rem; margin: 22px 0 8px; color: var(--accent); }
+.empty { color: var(--muted); text-align: center; padding: 30px 0; }
+.muted { color: var(--muted); margin: 0 0 6px; font-size: .9rem; }
+
+/* ---------- Fiches (details/summary) ---------- */
+details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; }
+summary {
+  padding: 12px 14px; cursor: pointer; font-weight: 600; list-style: none;
+  display: flex; justify-content: space-between; gap: 8px;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--muted); }
+details[open] summary::after { content: "–"; }
+summary span:first-child { flex: 1; }
+summary small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; }
+.body { padding: 0 14px 14px; }
+.body p { margin: 0 0 10px; }
+.body ul, .body ol { margin: 0 0 10px; padding-left: 20px; }
+.body li { margin-bottom: 4px; }
+.rx { background: var(--bg); border-radius: 8px; padding: 8px 10px; }
+a.vid {
+  display: inline-block; background: var(--accent); color: var(--on-accent); text-decoration: none;
+  padding: 8px 14px; border-radius: 8px; font-size: .9rem; font-weight: 600;
+}
+
+/* ---------- Badges de niveau ---------- */
+.lvl { font-size: .72rem; font-weight: 600; padding: 2px 8px; border-radius: 99px; align-self: center; white-space: nowrap; }
+.l1 { background: rgba(47, 158, 68, .2); color: #2b8a3e; }
+.l2 { background: rgba(245, 159, 0, .22); color: #b36b00; }
+.l3 { background: rgba(224, 49, 49, .2); color: #c92a2a; }
+@media (prefers-color-scheme: dark) {
+  .l1 { color: #69db7c; }
+  .l2 { color: #ffc078; }
+  .l3 { color: #ff8787; }
+}
+
+/* ---------- Tableaux par objectif ---------- */
+.tw { overflow-x: auto; margin: 0 0 6px; }
+.prof { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.prof th, .prof td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.prof th { color: var(--muted); font-weight: 600; }
+.prof td:first-child { font-weight: 600; color: var(--accent); }
+
+/* ---------- Composeur de séance ---------- */
+.form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 10px 0; }
+.form label { display: flex; flex-direction: column; font-size: .85rem; color: var(--muted); gap: 2px; }
+select {
+  padding: 8px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--card); color: var(--text); font: inherit;
+}
+.btn {
+  border: 1px solid var(--line); background: var(--card); color: var(--text);
+  padding: 8px 12px; border-radius: 8px; font: inherit; font-size: .9rem; cursor: pointer;
+}
+.saved {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 8px 12px; margin-bottom: 6px; font-size: .9rem;
+}

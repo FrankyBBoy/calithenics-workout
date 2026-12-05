@@ -1,0 +1,14 @@
+// Fiche d'exercice repliable, utilisée par la bibliothèque et par la séance.
+import { esc, videoUrl } from "./util.js";
+import { LEVELS, nameHTML } from "./data.js";
+import { profileHTML } from "./profiles.js";
+
+/** @param extra HTML ajouté après le bouton vidéo (ex. bouton « Remplacer »). */
+export function exerciseCard(e, extra = "") {
+  const prof = profileHTML(e);
+  const suggestion = prof ? "" : (e.prescription ? '<p class="rx"><b>Suggestion :</b> ' + esc(e.prescription) + "</p>" : "");
+  return "<details><summary><span>" + nameHTML(e.id) + '</span><span class="lvl l' + e.level + '">' + LEVELS[e.level] +
+    '</span></summary><div class="body"><p>' + esc(e.description) + "</p>" + suggestion + prof +
+    '<a class="vid" href="' + videoUrl(e.video) + '" target="_blank" rel="noopener">▶ Voir une vidéo</a>' + extra +
+    "</div></details>";
+}
