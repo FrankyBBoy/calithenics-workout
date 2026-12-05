@@ -168,14 +168,15 @@ summary:focus-visible { outline-offset: -3px; border-radius: 12px; }
 
 /* ---------- Séance au gym ---------- */
 .sum-rx { color: var(--accent); font-weight: 600; }
-.item { display: flex; align-items: flex-start; gap: 10px; }
+.item { display: flex; align-items: flex-start; gap: 6px; }
 .item details { flex: 1; min-width: 0; }
-.check {
-  flex: none; width: 26px; height: 26px; margin: 13px 0 0 4px; accent-color: var(--accent); cursor: pointer;
+/* Zone tactile de 44 px autour de la case, séparée de la fiche :
+   cocher n'ouvre pas la fiche, et ouvrir la fiche ne coche pas. */
+.check-zone {
+  flex: none; display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 48px; margin-left: -4px; cursor: pointer;
 }
-/* Agrandit la zone tactile de la case à 44 px sans changer son apparence. */
-.item { position: relative; }
-.check::before { content: ""; position: absolute; inset: -9px; }
+.check { width: 26px; height: 26px; margin: 0; accent-color: var(--accent); cursor: pointer; }
 .item.fait summary > span:first-child { text-decoration: line-through; opacity: .6; }
 .info { margin-bottom: 12px; }
 .info summary { font-weight: 500; color: var(--muted); }

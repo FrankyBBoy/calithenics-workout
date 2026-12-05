@@ -63,8 +63,8 @@ function sessionHTML() {
       if (!any) { h += "<h2>" + sec.title + "</h2>"; any = true; }
       const isDone = done.indexOf(i) >= 0;
       h += '<div class="item' + (isDone ? " fait" : "") + '">' +
-        '<input type="checkbox" class="check" data-d="' + i + '"' + (isDone ? " checked" : "") +
-        ' aria-label="Fait : ' + esc(e.name) + '">' +
+        '<label class="check-zone"><input type="checkbox" class="check" data-d="' + i + '"' + (isDone ? " checked" : "") +
+        ' aria-label="Fait : ' + esc(e.name) + '"></label>' +
         exerciseCard(e, ' <button class="btn" data-i="' + i + '" aria-label="Remplacer ' + esc(e.name) + '">↻ Remplacer</button>', true) +
         "</div>";
     });
