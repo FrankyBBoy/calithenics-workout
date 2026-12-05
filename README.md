@@ -8,6 +8,9 @@ Publié avec GitHub Pages depuis la branche `main`, sans étape de build.
 
 ```
 index.html            page unique (en-tête, onglets, conteneurs)
+manifest.webmanifest  installation sur l'écran d'accueil
+sw.js                 service worker : fonctionne hors ligne
+icons/                icônes de l'app
 css/styles.css        styles et thèmes clair / sombre
 data/
   exercises.json      catégories + tous les exercices
@@ -51,3 +54,7 @@ puis ouvre http://localhost:8000.
 ## Données du navigateur
 
 Les séances sauvegardées sont dans `localStorage`, clé `calis_seances`. Elles restent liées à l'adresse du site.
+
+## Mode hors ligne
+
+`sw.js` garde une copie des fichiers du site. En ligne, la version la plus récente est toujours chargée ; hors ligne, la dernière copie est utilisée. Si tu ajoutes un nouveau fichier JS ou JSON, ajoute-le aussi à la liste `CORE` de `sw.js` pour qu'il soit disponible hors ligne dès la première visite.

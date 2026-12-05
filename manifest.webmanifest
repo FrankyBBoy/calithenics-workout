@@ -1,0 +1,16 @@
+{
+  "name": "Calisthenics – Exercices et séances",
+  "short_name": "Calisthenics",
+  "description": "Exercices au poids du corps, générateur de séances A/B et guide d'entraînement.",
+  "lang": "fr",
+  "start_url": "./#seance",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f1",
+  "theme_color": "#1971c2",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
