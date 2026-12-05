@@ -4,6 +4,7 @@ import { data, LEVELS, byName, displayName } from "./data.js";
 import { exerciseCard } from "./card.js";
 import { generate, replaceAt } from "./generator.js";
 import { loadSessions, saveSessions, loadCurrent, saveCurrent } from "./storage.js";
+import { timerHTML, handleTimerClick } from "./timer.js";
 
 const planEl = document.getElementById("plan");
 let ses = null;
@@ -87,10 +88,11 @@ export function renderPlan(msg) {
   h += '<button class="btn" id="pg"><span aria-hidden="true">🎲 </span>Générer</button></div>';
   if (ses) {
     h += sessionHTML() +
-      '<div class="actions"><span class="progress" id="prog">' + progressText() + '</span>' +
+      '<div class="actions">' + timerHTML() + '<p class="sr-only" id="timer-status" role="status"></p>' +
+      '<div class="actions-row"><span class="progress" id="prog">' + progressText() + '</span>' +
       '<button class="btn" id="ps">Sauvegarder</button>' +
       '<button class="btn" id="pc">Copier</button>' +
-      '<button class="btn" id="pb" aria-label="Générer une séance B différente">Séance B</button></div>' +
+      '<button class="btn" id="pb" aria-label="Générer une séance B différente">Séance B</button></div></div>' +
       '<p class="muted" role="status">' + (msg || "") + "</p>";
   }
   const saved = loadSessions();
@@ -118,6 +120,7 @@ export function initPlan() {
   planEl.onclick = (ev) => {
     const b = ev.target.closest("button");
     if (!b) return;
+    if (handleTimerClick(b)) return;
     if (b.id === "pg") {
       regenerate();
       renderPlan();
