@@ -165,3 +165,28 @@ summary:focus-visible { outline-offset: -3px; border-radius: 12px; }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+/* ---------- Séance au gym ---------- */
+.sum-rx { color: var(--accent); font-weight: 600; }
+.item { display: flex; align-items: flex-start; gap: 10px; }
+.item details { flex: 1; min-width: 0; }
+.check {
+  flex: none; width: 26px; height: 26px; margin: 13px 0 0 4px; accent-color: var(--accent); cursor: pointer;
+}
+/* Agrandit la zone tactile de la case à 44 px sans changer son apparence. */
+.item { position: relative; }
+.check::before { content: ""; position: absolute; inset: -9px; }
+.item.fait summary > span:first-child { text-decoration: line-through; opacity: .6; }
+.info { margin-bottom: 12px; }
+.info summary { font-weight: 500; color: var(--muted); }
+.actions {
+  position: sticky; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 4;
+  display: flex; gap: 6px; align-items: center;
+  margin: 14px -8px 0; padding: 8px; border-radius: 12px;
+  background: var(--card); border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(0, 0, 0, .08);
+}
+.actions .btn { flex: 1; white-space: nowrap; padding: 8px 6px; }
+.progress { flex: none; min-width: 64px; font-size: .85rem; font-weight: 600; color: var(--muted); text-align: center; line-height: 1.2; }
+@media (min-width: 900px) {
+  .actions { bottom: 12px; }
+}

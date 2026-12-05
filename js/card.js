@@ -3,11 +3,15 @@ import { esc, videoUrl } from "./util.js";
 import { LEVELS, nameHTML } from "./data.js";
 import { profileHTML } from "./profiles.js";
 
-/** @param extra HTML ajouté après le bouton vidéo (ex. bouton « Remplacer »). */
-export function exerciseCard(e, extra = "") {
+/**
+ * @param extra HTML ajouté après le bouton vidéo (ex. bouton « Remplacer »).
+ * @param showRx affiche les séries suggérées sous le nom, sans ouvrir la fiche.
+ */
+export function exerciseCard(e, extra = "", showRx = false) {
+  const rxLine = showRx && e.prescription ? '<small class="sum-rx">' + esc(e.prescription) + "</small>" : "";
   const prof = profileHTML(e);
   const suggestion = prof ? "" : (e.prescription ? '<p class="rx"><b>Suggestion :</b> ' + esc(e.prescription) + "</p>" : "");
-  return "<details><summary><span>" + nameHTML(e.id) + '</span><span class="lvl l' + e.level + '">' + LEVELS[e.level] +
+  return "<details><summary><span>" + nameHTML(e.id) + rxLine + '</span><span class="lvl l' + e.level + '">' + LEVELS[e.level] +
     '</span></summary><div class="body"><p>' + esc(e.description) + "</p>" + suggestion + prof +
     '<a class="vid" href="' + videoUrl(e.video) + '" target="_blank" rel="noopener"><span aria-hidden="true">▶ </span>Voir une vidéo<span class="sr-only"> (YouTube, nouvel onglet)</span></a>' + extra +
     "</div></details>";
