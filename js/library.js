@@ -11,15 +11,21 @@ const qEl = document.getElementById("q");
 const listEl = document.getElementById("list");
 const chipsEl = document.getElementById("chips");
 const levelsEl = document.getElementById("lv");
+const countEl = document.getElementById("count");
 
 function makeChips(container, labels, isOn, onPick) {
   labels.forEach((label, i) => {
     const b = document.createElement("button");
     b.className = "chip" + (isOn(label, i) ? " on" : "");
+    b.setAttribute("aria-pressed", String(isOn(label, i)));
     b.textContent = label;
     b.onclick = () => {
       onPick(label, i);
-      [...container.children].forEach((x, j) => { x.className = "chip" + (isOn(x.textContent, j) ? " on" : ""); });
+      [...container.children].forEach((x, j) => {
+        const on = isOn(x.textContent, j);
+        x.className = "chip" + (on ? " on" : "");
+        x.setAttribute("aria-pressed", String(on));
+      });
       render();
     };
     container.appendChild(b);
@@ -38,6 +44,7 @@ export function render() {
     n++;
   });
   listEl.innerHTML = n ? html : '<p class="empty">Aucun exercice trouvé.</p>';
+  countEl.textContent = n ? n + (n > 1 ? " exercices" : " exercice") : "Aucun exercice trouvé";
 }
 
 export function initLibrary() {

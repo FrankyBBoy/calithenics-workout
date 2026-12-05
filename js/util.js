@@ -11,8 +11,8 @@ export function videoUrl(query) {
 }
 
 /** Copie un texte dans le presse-papier et met à jour le libellé du bouton. */
-export function copyText(text, btn) {
-  const ok = () => { btn.textContent = "Copié ✓"; };
+export function copyText(text, btn, onDone) {
+  const ok = () => { btn.textContent = "Copié ✓"; if (onDone) onDone(); };
   const fallback = () => {
     const a = document.createElement("textarea");
     a.value = text;
