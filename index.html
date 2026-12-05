@@ -13,9 +13,15 @@
   <h1>Calisthenics</h1>
   <p>Exercices par catégorie et par niveau : touche un exercice pour voir l’exécution et les séries suggérées.</p>
   <div class="tabs" role="tablist" aria-label="Sections">
-    <button class="tab on" id="t1" role="tab" aria-selected="true" aria-controls="list">Exercices</button>
-    <button class="tab" id="t2" role="tab" aria-selected="false" aria-controls="plan" tabindex="-1">Ma séance</button>
-    <button class="tab" id="t3" role="tab" aria-selected="false" aria-controls="guide" tabindex="-1">Guide</button>
+    <button class="tab on" id="t1" role="tab" aria-selected="true" aria-controls="list" data-hash="exercices">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Exercices</span>
+    </button>
+    <button class="tab" id="t2" role="tab" aria-selected="false" aria-controls="plan" tabindex="-1" data-hash="seance">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg><span>Ma séance</span>
+    </button>
+    <button class="tab" id="t3" role="tab" aria-selected="false" aria-controls="guide" tabindex="-1" data-hash="guide">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7"/></svg><span>Guide</span>
+    </button>
   </div>
 </header>
 <div class="bar" id="bar" role="search">
