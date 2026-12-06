@@ -17,9 +17,14 @@
       "Pompes Superman"]},
     {"id":"planche","name":"Planche","steps":[
       "Pseudo planche push-ups",
+      "Penché avant (planche lean)",
       "Grenouille",
       "Planche (tuck)",
-      "Planche complète"]},
+      "Planche dos plat",
+      "Planche une jambe",
+      "Planche jambes écartées",
+      "Planche complète",
+      "Pompes en planche"]},
     {"id":"gainage-avant","name":"Gainage avant","steps":[
       "Planche (gainage)",
       "Planche allongée",
@@ -33,6 +38,9 @@
     {"id":"pompes-poirier","name":"Pompes en poirier","steps":[
       "Pike push-ups",
       "Poirier contre le mur (pompes)",
+      "Pompes en poirier libres",
+      "Pompes en poirier sur parallettes, au mur",
+      "Pompes en poirier sur parallettes, libres",
       "Pompes à 90°"]},
     {"id":"dips","name":"Dips","steps":[
       "Dips sur banc",
@@ -66,24 +74,42 @@
     {"id":"muscle-up","name":"Muscle-up","steps":[
       "Tractions",
       "Dips aux barres parallèles",
+      "Tractions explosives poitrine à la barre",
+      "Transition en barre basse",
       "Muscle-up",
       "Muscle-up en fausse prise"]},
     {"id":"front-lever","name":"Front lever","steps":[
       "Scapular pulls",
       "Front lever (tuck)",
+      "Front lever dos plat",
       "Demi-drapeau",
+      "Front lever jambes écartées",
       "Drapeau avant",
       "Tractions horizontales"]},
     {"id":"back-lever","name":"Back lever","steps":[
+      "German hang",
+      "Back lever groupé",
+      "Back lever dos plat",
+      "Back lever une jambe",
+      "Back lever jambes écartées",
       "Drapeau arrière"]},
     {"id":"drapeau-humain","name":"Drapeau humain","steps":[
+      "Drapeau vertical",
+      "Drapeau groupé",
+      "Drapeau jambes écartées",
       "Drapeau humain"]},
     {"id":"l-sit","name":"L-sit","steps":[
       "Appui arrière",
+      "L-sit groupé",
+      "L-sit une jambe",
       "L-sit"]},
     {"id":"dragon-flag","name":"Dragon flag","steps":[
       "Dish hold",
       "Hollow body",
+      "Chandelle",
+      "Dragon flag groupé",
+      "Dragon flag une jambe",
+      "Dragon flag négatif",
       "Dragon flag"]},
     {"id":"abdos","name":"Abdos au sol","steps":[
       "Crunch",
@@ -98,11 +124,16 @@
       "Squat",
       "Fentes",
       "Squat bulgare",
+      "Squat une jambe assisté",
       "Squat sur une jambe",
-      "Pistol squat"]},
+      "Pistol squat",
+      "Pistol lesté"]},
     {"id":"ischios","name":"Ischio-jambiers","steps":[
       "Pont fessier",
       "Curl des ischio-jambiers",
+      "Nordic hanches fléchies",
+      "Nordic assisté",
+      "Nordic négatif",
       "Nordic curl"]}
   ]
 }
