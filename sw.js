@@ -2,7 +2,7 @@
 // Stratégie « réseau d'abord » : en ligne, tu as toujours la dernière version ;
 // hors ligne, la dernière copie enregistrée est utilisée.
 // Change VERSION pour forcer le nettoyage de l'ancien cache.
-const VERSION = "v3";
+const VERSION = "v4";
 const CACHE = "calisthenics-" + VERSION;
 
 const CORE = [
@@ -12,7 +12,6 @@ const CORE = [
   "js/main.js",
   "js/data.js",
   "js/util.js",
-  "js/library.js",
   "js/card.js",
   "js/profiles.js",
   "js/progress.js",

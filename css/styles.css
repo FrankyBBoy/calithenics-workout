@@ -240,7 +240,6 @@ summary:focus-visible { outline-offset: -3px; border-radius: 12px; }
 .pg-pin[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 
 /* ---------- Arbre de compétences ---------- */
-.tr-fams { padding-top: 14px; }
 .tr-sum {
   background: var(--card); border: 1px solid var(--line); border-radius: 12px;
   padding: 12px 14px; margin: 10px 0 8px;
@@ -313,23 +312,42 @@ summary:focus-visible { outline-offset: -3px; border-radius: 12px; }
 
 /* Panneau du nœud touché (fenêtre modale, en bas de l'écran sur téléphone). */
 .sheet {
-  width: 100%; max-width: 560px; max-height: 88vh; margin: auto auto 0; padding: 8px 18px calc(18px + env(safe-area-inset-bottom, 0px));
+  width: 100%; max-width: 560px; max-height: 92vh; margin: auto auto 0; padding: 0 18px calc(18px + env(safe-area-inset-bottom, 0px));
   border: 0; border-radius: 18px 18px 0 0; background: var(--card); color: var(--text); box-sizing: border-box; overflow-y: auto;
 }
 .sheet::backdrop { background: rgba(0, 0, 0, .45); }
 @media (min-width: 600px) { .sheet { margin: auto; border-radius: 18px; } }
-.sh-grip { width: 40px; height: 5px; border-radius: 99px; background: var(--line); margin: 0 auto 12px; }
+/* En-tête collant : la poignée et le bouton ✕ restent visibles pendant le défilement. */
+.sh-head {
+  position: sticky; top: 0; z-index: 1; display: flex; justify-content: flex-end; align-items: center;
+  margin: 0 -18px 4px; padding: 8px 12px 4px; background: var(--card);
+}
+.sh-grip { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); width: 40px; height: 5px; border-radius: 99px; background: var(--line); }
+.sh-close { min-width: 44px; min-height: 44px; padding: 0; margin: 0; font-size: 1.1rem; line-height: 1; }
 .sh-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .sheet h2 { margin: 0; color: var(--text); font-size: 1.3rem; }
 .sheet h2:focus { outline: none; }
 .sh-en, .sh-pos { margin: 2px 0 0; color: var(--muted); font-size: .88rem; }
-.sh-state { margin: 12px 0; padding: 9px 12px; border-radius: 10px; background: var(--bg); font-weight: 600; font-size: .92rem; }
+.sh-state { margin: 12px 0 8px; padding: 9px 12px; border-radius: 10px; background: var(--bg); font-weight: 600; font-size: .92rem; }
 .sh-state.s-mine { background: rgba(240, 140, 0, .16); color: #8a4b00; }
 @media (prefers-color-scheme: dark) { .sh-state.s-mine { color: #ffc078; } }
 .sh-state.s-done, .sh-state.s-next { color: var(--accent); }
-.sh-info { margin: 0 0 14px; display: grid; gap: 10px; font-size: .92rem; }
+.sh-pin { min-height: 48px; margin: 0 0 14px; font-weight: 600; }
+.sh-info { margin: 0 0 6px; display: grid; gap: 10px; font-size: .92rem; }
 .sh-info dt { color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; }
 .sh-info dd { margin: 2px 0 0; }
-.sh-actions { display: flex; flex-direction: column; gap: 8px; }
-.sh-actions .btn { width: 100%; min-height: 48px; font-weight: 600; margin: 0; }
-.sh-main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.sh-body { padding: 0; }
+.sh-body h3 { margin: 18px 0 6px; font-size: 1.05rem; }
+
+/* ---------- Listes simples (hors progression, résultats de recherche) ---------- */
+.ex-list { list-style: none; margin: 0 0 8px; padding: 0; }
+.ex-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; margin-bottom: 8px; padding: 10px 14px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text);
+  font: inherit; text-align: left; cursor: pointer;
+}
+.ex-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ex-name { font-weight: 600; }
+.ex-txt small { color: var(--muted); font-size: .82rem; }
+.ex-count { color: var(--muted); font-weight: 400; font-size: .8rem; }
+.tr-intro { margin-top: 12px; }
