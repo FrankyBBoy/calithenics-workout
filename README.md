@@ -59,7 +59,7 @@ puis ouvre http://localhost:8000.
 
 ## Données du navigateur
 
-Les séances sauvegardées sont dans `localStorage`, clé `calis_seances`. Elles restent liées à l'adresse du site.
+Les séances sauvegardées sont dans `localStorage`, clé `calis_seances`. Elles restent liées à l'adresse du site. La séance en cours est dans `calis_seance_courante`, et la variante retenue pour chaque progression (« ma variante ») dans `calis_progression`, sous la forme `{ idDeChaîne: idExercice }`.
 
 ## Mode hors ligne
 

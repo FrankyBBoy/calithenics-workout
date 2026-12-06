@@ -234,3 +234,6 @@ summary:focus-visible { outline-offset: -3px; border-radius: 12px; }
 .swap { display: flex; gap: 6px; margin-top: 10px; }
 .swap .btn { flex: 1; padding: 8px 4px; font-size: .85rem; white-space: nowrap; }
 .swap .btn:disabled { opacity: .45; cursor: default; }
+.pg-mine { margin-left: auto; font-size: .72rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.pg-pin { width: 100%; margin-top: 8px; font-size: .85rem; }
+.pg-pin[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }

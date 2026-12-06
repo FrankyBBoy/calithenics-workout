@@ -5,7 +5,7 @@ import { exerciseCard } from "./card.js";
 import { generate, replaceAt } from "./generator.js";
 import { loadSessions, saveSessions, loadCurrent, saveCurrent } from "./storage.js";
 import { timerHTML, handleTimerClick } from "./timer.js";
-import { placesOf, neighbor } from "./progress.js";
+import { placesOf, neighbor, setMine } from "./progress.js";
 
 const planEl = document.getElementById("plan");
 let ses = null;
@@ -83,7 +83,7 @@ function swapHTML(e, i) {
     const t = id ? byName(id) : null;
     const text = dir < 0 ? '<span aria-hidden="true">' + arrow + " </span>" + short : short + '<span aria-hidden="true"> ' + arrow + "</span>";
     return t
-      ? '<button class="btn" data-sw="' + i + '" data-to="' + esc(id) + '" aria-label="' + label + " : remplacer par " + esc(t.name) + '">' + text + "</button>"
+      ? '<button class="btn" data-sw="' + i + '" data-to="' + esc(id) + '" data-chain="' + esc(place.chain.id) + '" aria-label="' + label + " : remplacer par " + esc(t.name) + '">' + text + "</button>"
       : '<button class="btn" disabled aria-label="' + label + ' : aucune">' + text + "</button>";
   };
   return '<div class="swap">' + btn(-1, "Plus facile", "Facile", "▼") + replace + btn(1, "Plus difficile", "Difficile", "▲") + "</div>";
@@ -95,7 +95,7 @@ function progressText() {
 
 export function renderPlan(msg) {
   let h = '<h2>Composer ma séance</h2>';
-  h += '<details class="info"><summary><span>Comment le générateur compose la séance</span></summary><div class="body"><p>À 2 séances par semaine, un type Full body avec 2 jours de repos entre les deux est un bon point de départ. Le générateur garde l’équilibre : autant de tirage que de poussée, un tirage vertical et un horizontal, un squat et un exercice de chaîne postérieure, et au plus un exercice très sollicitant pour les épaules (dips, poirier, skills, leviers, pompes à un bras) par séance. Les séances de haut du corps incluent 2 exercices de santé des épaules.</p><p>Coche chaque exercice une fois terminé : la séance en cours et tes cases restent en mémoire si tu fermes la page.</p></div></details>';
+  h += '<details class="info"><summary><span>Comment le générateur compose la séance</span></summary><div class="body"><p>À 2 séances par semaine, un type Full body avec 2 jours de repos entre les deux est un bon point de départ. Le générateur garde l’équilibre : autant de tirage que de poussée, un tirage vertical et un horizontal, un squat et un exercice de chaîne postérieure, et au plus un exercice très sollicitant pour les épaules (dips, poirier, skills, leviers, pompes à un bras) par séance. Les séances de haut du corps incluent 2 exercices de santé des épaules.</p><p>Coche chaque exercice une fois terminé : la séance en cours et tes cases restent en mémoire si tu fermes la page.</p><p>Les boutons Facile et Difficile changent de variante et la retiennent comme « ma variante » : le générateur la proposera ensuite à la place des autres étapes de la même progression. Tu peux aussi la choisir dans la fiche avec « C’est ma variante actuelle ».</p></div></details>';
   h += '<div class="form"><label>Type <select id="pt">' +
     Object.keys(data.generator.sessionTypes).map((k) => "<option" + (k === type ? " selected" : "") + ">" + k + "</option>").join("") +
     "</select></label>";
@@ -157,6 +157,8 @@ export function initPlan() {
       // Variante voisine dans la progression : seul le nom change, la place dans la séance reste.
       const i = +b.dataset.sw;
       ses[i].n = b.dataset.to;
+      // Le générateur proposera cette variante la prochaine fois (pas pour les exercices de santé des épaules).
+      if (ses[i].p !== "sht") setMine(b.dataset.chain, b.dataset.to);
       done = done.filter((x) => x !== i);
       persist();
       renderPlan();

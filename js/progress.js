@@ -3,6 +3,7 @@
 // Une étape est soit un id, soit { main, alts } : `alts` = variantes de même niveau.
 import { esc } from "./util.js";
 import { data, byName, LEVELS } from "./data.js";
+import { loadMine, saveMine } from "./storage.js";
 
 let index = null; // id -> [{ chain, pos, alt }]
 
@@ -56,12 +57,15 @@ function stepLabel(id, current, linkable) {
   return '<button type="button" class="pg-link" data-go="' + esc(id) + '">' + name + "</button>";
 }
 
-function stepHTML(st, pos, place, cur, linkable) {
+function stepHTML(st, pos, place, cur, linkable, mine) {
   const here = pos === place.pos;
   const shown = here ? cur : st.main; // pour une variante, la marche affiche l'exercice ouvert
   const e = byName(shown);
+  // « Ma variante » : marque la marche qui contient la variante retenue (principale ou de même niveau).
+  const isMine = !!mine && (shown === mine || (!here && st.alts.indexOf(mine) >= 0));
   let h = '<li class="pg-step' + (here ? " cur" : "") + '" value="' + (pos + 1) + '"' + (here ? ' aria-current="step"' : "") + ">" +
     '<span class="pg-row">' + stepLabel(shown, here, linkable) +
+    (isMine ? '<span class="pg-mine">★ Ma variante</span>' : "") +
     (e ? '<span class="lvl l' + e.level + '">' + LEVELS[e.level] + "</span>" : "") + "</span>";
   if (here) {
     const others = [st.main].concat(st.alts).filter((id) => id !== cur && byName(id));
@@ -75,10 +79,11 @@ function stepHTML(st, pos, place, cur, linkable) {
 
 function panelHTML(place, cur, linkable, hidden) {
   const steps = place.chain.steps;
+  const mine = mineOf(place.chain.id);
   const n = steps.length;
   const from = Math.max(0, place.pos - 1);
   const to = Math.min(n - 1, place.pos + 1);
-  const near = steps.slice(from, to + 1).map((st, k) => stepHTML(st, from + k, place, cur, linkable)).join("");
+  const near = steps.slice(from, to + 1).map((st, k) => stepHTML(st, from + k, place, cur, linkable, mine)).join("");
   let h = '<div class="pg" data-pg="' + esc(place.chain.id) + '"' + (hidden ? " hidden" : "") + ">" +
     '<p class="pg-head"><b>Progression : ' + esc(place.chain.name) + "</b> · étape " + (place.pos + 1) + " sur " + n + "</p>" +
     '<ol class="pg-steps">' + near + "</ol>";
@@ -91,9 +96,12 @@ function panelHTML(place, cur, linkable, hidden) {
       : '<button type="button" class="btn pg-nav" disabled>' + (before ? '<span aria-hidden="true">' + arrow + " </span>" + label : label + '<span aria-hidden="true"> ' + arrow + "</span>") + "</button>";
     h += '<div class="pg-navs">' + btn(easier, "Plus facile", "▼", true) + btn(harder, "Plus difficile", "▲", false) + "</div>";
   }
+  const pinned = mine === cur;
+  h += '<button type="button" class="btn pg-pin" data-pin="' + esc(place.chain.id) + '" data-id="' + esc(cur) + '" aria-pressed="' + pinned + '">' +
+    (pinned ? "★ C’est ma variante actuelle" : "☆ C’est ma variante actuelle") + "</button>";
   if (n > to - from + 1) {
     h += '<details class="pg-all"><summary><span>Voir les ' + n + " étapes</span></summary>" +
-      '<ol class="pg-steps">' + steps.map((st, pos) => stepHTML(st, pos, place, cur, linkable)).join("") + "</ol></details>";
+      '<ol class="pg-steps">' + steps.map((st, pos) => stepHTML(st, pos, place, cur, linkable, mine)).join("") + "</ol></details>";
   }
   return h + "</div>";
 }
@@ -105,7 +113,7 @@ function panelHTML(place, cur, linkable, hidden) {
 export function ladderHTML(e, linkable) {
   const places = placesOf(e.id);
   if (!places.length) return "";
-  let h = '<div class="pgs">';
+  let h = '<div class="pgs" data-ex="' + esc(e.id) + '"' + (linkable ? " data-link" : "") + ">";
   if (places.length > 1) {
     h += '<div class="pg-tabs" role="group" aria-label="Choisir la progression">' +
       places.map((p, i) => '<button type="button" class="chip' + (i ? "" : " on") + '" aria-pressed="' + (i === 0) +
@@ -115,18 +123,58 @@ export function ladderHTML(e, linkable) {
   return h + "</div>";
 }
 
-/** Bascule entre les progressions d'un même exercice (fiches dans deux chaînes ou plus). */
-export function initLadderTabs() {
+/** Variante retenue pour une chaîne, ou null. */
+export function mineOf(chainId) {
+  const id = loadMine()[chainId];
+  return id && byName(id) ? id : null;
+}
+
+/** Retient la variante d'une chaîne (ex. après un changement dans « Ma séance »). */
+export function setMine(chainId, id) { saveMine(chainId, id); }
+
+/**
+ * Variante retenue à utiliser à la place de `id` dans le générateur, ou `id` si aucune.
+ * @param ok filtre : la variante retenue doit respecter les règles de la place (famille, sous-type…).
+ */
+export function preferMine(id, ok) {
+  const places = placesOf(id);
+  for (let k = 0; k < places.length; k++) {
+    const m = mineOf(places[k].chain.id);
+    if (m && m !== id && ok(m)) return m;
+  }
+  return id;
+}
+
+function showChain(box, chainId) {
+  box.querySelectorAll("[data-pgtab]").forEach((x) => {
+    const on = x.dataset.pgtab === chainId;
+    x.classList.toggle("on", on);
+    x.setAttribute("aria-pressed", String(on));
+  });
+  box.querySelectorAll(".pg").forEach((p) => { p.hidden = p.dataset.pg !== chainId; });
+}
+
+/** Puces de choix de la progression et bouton « C'est ma variante actuelle ». */
+export function initLadderUI() {
   document.addEventListener("click", (ev) => {
-    const b = ev.target.closest("[data-pgtab]");
-    if (!b) return;
-    const box = b.closest(".pgs");
-    box.querySelectorAll("[data-pgtab]").forEach((x) => {
-      const on = x === b;
-      x.classList.toggle("on", on);
-      x.setAttribute("aria-pressed", String(on));
+    const tabBtn = ev.target.closest("[data-pgtab]");
+    if (tabBtn) { showChain(tabBtn.closest(".pgs"), tabBtn.dataset.pgtab); return; }
+    const pin = ev.target.closest("[data-pin]");
+    if (!pin) return;
+    const chainId = pin.dataset.pin;
+    saveMine(chainId, pin.getAttribute("aria-pressed") === "true" ? null : pin.dataset.id);
+    // Redessine les échelles visibles pour mettre à jour la marque « Ma variante ».
+    document.querySelectorAll(".pgs").forEach((box) => {
+      if (!box.querySelector('[data-pg="' + CSS.escape(chainId) + '"]')) return;
+      const open = (box.querySelector(".pg:not([hidden])") || {}).dataset;
+      const tmp = document.createElement("div");
+      tmp.innerHTML = ladderHTML(byName(box.dataset.ex), box.hasAttribute("data-link"));
+      const fresh = tmp.firstElementChild;
+      box.replaceWith(fresh);
+      if (open) showChain(fresh, open.pg);
     });
-    box.querySelectorAll(".pg").forEach((p) => { p.hidden = p.dataset.pg !== b.dataset.pgtab; });
+    const again = document.querySelector('[data-pin="' + CSS.escape(chainId) + '"][data-id="' + CSS.escape(pin.dataset.id) + '"]');
+    if (again) again.focus();
   });
 }
 
