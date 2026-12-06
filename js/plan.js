@@ -120,6 +120,33 @@ export function renderPlan(msg) {
   planEl.innerHTML = h;
 }
 
+function cardAt(i) {
+  const box = planEl.querySelector('.check[data-d="' + i + '"]');
+  return box ? box.closest(".item").querySelector("details[data-ex]") : null;
+}
+
+/**
+ * Redessine la séance après un changement d'exercice sans faire sauter l'écran :
+ * les fiches ouvertes le restent et la rangée de boutons touchée reste à la même hauteur.
+ */
+function rerenderInPlace(btn, i) {
+  const row = btn.closest(".swap") || btn;
+  const y = row.getBoundingClientRect().top;
+  const opened = [...planEl.querySelectorAll(".check")].filter((c) => {
+    const d = c.closest(".item").querySelector("details[data-ex]");
+    return d && d.open;
+  }).map((c) => +c.dataset.d);
+  const key = Math.max(0, [...row.children].indexOf(btn)); // même bouton après le changement
+  renderPlan();
+  opened.concat([i]).forEach((k) => { const d = cardAt(k); if (d) d.open = true; });
+  const card = cardAt(i);
+  const newRow = card && card.querySelector(".swap");
+  if (!newRow) return;
+  window.scrollBy(0, newRow.getBoundingClientRect().top - y);
+  const same = newRow.children[key];
+  (same && !same.disabled ? same : card.querySelector("summary")).focus({ preventScroll: true });
+}
+
 export function initPlan() {
   planEl.onchange = (ev) => {
     const t = ev.target;
@@ -161,16 +188,13 @@ export function initPlan() {
       if (ses[i].p !== "sht") setMine(b.dataset.chain, b.dataset.to);
       done = done.filter((x) => x !== i);
       persist();
-      renderPlan();
-      const box = planEl.querySelector('.check[data-d="' + i + '"]');
-      const card = box && box.closest(".item").querySelector("details[data-ex]");
-      if (card) { card.open = true; card.querySelector("summary").focus({ preventScroll: true }); }
+      rerenderInPlace(b, i);
     } else if (b.dataset.i) {
       const i = +b.dataset.i;
       if (replaceAt(ses, i, level)) {
         done = done.filter((x) => x !== i);
         persist();
-        renderPlan();
+        rerenderInPlace(b, i);
       } else b.textContent = "Aucune alternative";
     } else if (b.dataset.o) {
       const f = loadSessions().filter((x) => String(x.id) === b.dataset.o)[0];

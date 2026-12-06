@@ -145,7 +145,8 @@ export function preferMine(id, ok) {
   return id;
 }
 
-function showChain(box, chainId) {
+/** Affiche la progression `chainId` dans un bloc d'échelles (puces + panneaux). */
+export function showChain(box, chainId) {
   box.querySelectorAll("[data-pgtab]").forEach((x) => {
     const on = x.dataset.pgtab === chainId;
     x.classList.toggle("on", on);

@@ -2,6 +2,7 @@
 import { esc } from "./util.js";
 import { data, displayName } from "./data.js";
 import { exerciseCard } from "./card.js";
+import { showChain } from "./progress.js";
 
 const ALL = "Tout";
 let category = ALL;
@@ -59,8 +60,10 @@ function cardOf(id) {
  * Ouvre la fiche d'un exercice et la fait défiler sous la barre de recherche.
  * Retire les filtres si la fiche est masquée.
  * @param fromId fiche de départ : crée une entrée d'historique pour que Retour y revienne.
+ * @param anchor { chain, y, dir } : garde les boutons Plus facile / Plus difficile de cette
+ *   progression à la même hauteur d'écran (y), pour enchaîner sans chercher l'exercice.
  */
-export function openExercise(id, fromId) {
+export function openExercise(id, fromId, anchor) {
   let el = cardOf(id);
   if (!el) {
     category = ALL;
@@ -78,6 +81,15 @@ export function openExercise(id, fromId) {
     history.pushState({ ex: id }, "");
   }
   el.open = true;
+  const panel = anchor ? el.querySelector('.pg[data-pg="' + CSS.escape(anchor.chain) + '"]') : null;
+  const navs = panel && panel.querySelector(".pg-navs");
+  if (navs) {
+    showChain(panel.closest(".pgs"), anchor.chain);
+    window.scrollBy(0, navs.getBoundingClientRect().top - anchor.y);
+    const same = navs.children[anchor.dir];
+    (same && !same.disabled ? same : el.querySelector("summary")).focus({ preventScroll: true });
+    return;
+  }
   const top = el.getBoundingClientRect().top + window.scrollY - document.getElementById("bar").offsetHeight - 8;
   window.scrollTo(0, Math.max(0, top));
   el.querySelector("summary").focus({ preventScroll: true });
@@ -88,7 +100,10 @@ export function initLibrary() {
   listEl.addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-go]");
     if (!b) return;
-    openExercise(b.dataset.go, b.closest("details[data-ex]").dataset.ex);
+    const pg = b.closest(".pg");
+    const navs = pg && pg.querySelector(".pg-navs");
+    const anchor = navs ? { chain: pg.dataset.pg, y: navs.getBoundingClientRect().top, dir: Math.max(0, [...navs.children].indexOf(b)) } : null;
+    openExercise(b.dataset.go, b.closest("details[data-ex]").dataset.ex, anchor);
   });
   // Bouton Retour : revient à la fiche précédente.
   window.addEventListener("popstate", (ev) => {
