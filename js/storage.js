@@ -22,3 +22,18 @@ export function loadCurrent() {
 export function saveCurrent(cur) {
   try { localStorage.setItem(CURRENT_KEY, JSON.stringify(cur)); } catch (x) { /* navigation privée */ }
 }
+
+// Variante où tu es rendu dans chaque progression : { idDeChaîne: idExercice }.
+// Clé séparée : n'affecte pas les séances sauvegardées.
+const MINE_KEY = "calis_progression";
+
+export function loadMine() {
+  try { return JSON.parse(localStorage.getItem(MINE_KEY) || "{}") || {}; } catch (x) { return {}; }
+}
+
+/** Retient (ou oublie, si id est vide) la variante d'une chaîne. */
+export function saveMine(chainId, id) {
+  const m = loadMine();
+  if (id) m[chainId] = id; else delete m[chainId];
+  try { localStorage.setItem(MINE_KEY, JSON.stringify(m)); } catch (x) { /* navigation privée */ }
+}

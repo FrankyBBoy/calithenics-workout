@@ -177,12 +177,17 @@
       "Fentes",
       "Squat bulgare",
       "Pistol squat",
-      "Squat sur une jambe"
+      "Squat sur une jambe",
+      "Squat une jambe assisté",
+      "Pistol lesté"
     ],
     "hinge": [
       "Pont fessier",
       "Nordic curl",
-      "Curl des ischio-jambiers"
+      "Curl des ischio-jambiers",
+      "Nordic hanches fléchies",
+      "Nordic assisté",
+      "Nordic négatif"
     ],
     "calf": [
       "Mollets debout"

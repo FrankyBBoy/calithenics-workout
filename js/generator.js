@@ -6,6 +6,7 @@
 //   t = cible haut/bas (mobilité, étirements), s = sous-type imposé.
 // Ce format est celui des séances sauvegardées : ne pas le changer.
 import { data, byName } from "./data.js";
+import { preferMine } from "./progress.js";
 
 const cfg = () => data.generator;
 
@@ -50,6 +51,20 @@ function pick(pool, level, used, only, exclude) {
 }
 
 /**
+ * Remplace l'exercice tiré par ta variante retenue de la même progression,
+ * si elle respecte les règles de la place (famille, sous-type, pas de doublon, épaules).
+ */
+function withMine(n, pool, only, used, blockHeavy) {
+  return preferMine(n, (m) => {
+    const e = byName(m);
+    return cfg().pools[pool].indexOf(e.category) >= 0 &&
+      (!only || only.indexOf(m) >= 0) &&
+      used.indexOf(m) < 0 &&
+      !(blockHeavy && isHeavy(m));
+  });
+}
+
+/**
  * Génère une séance.
  * @param type  clé de sessionTypes (« Full body », « Haut du corps », « Bas du corps »)
  * @param level niveau max (1 à 3)
@@ -77,6 +92,8 @@ export function generate(type, level, avoid) {
     const inSession = ses.map((x) => x.n);
     let n = pick(p, level, used, only, ex) || pick(p, level, inSession, only, ex);
     if (!n && p !== "sht") n = pick(p, level, used, null, ex) || pick(p, level, used, null, []);
+    // Ta variante peut revenir en séance B : on évite seulement les doublons dans la séance.
+    if (n) n = withMine(n, p, only, ses.map((x) => x.n), heavy > 0 && !isHeavy(n));
     if (n) {
       used.push(n);
       ses.push({ n, p, t, s });
@@ -92,8 +109,9 @@ export function replaceAt(ses, i, level) {
   const inSession = ses.map((x) => x.n);
   const otherHeavy = ses.some((x, j) => j !== i && isHeavy(x.n));
   const only = it.s ? subOnly(it.p, it.s) : (it.t ? cfg().targets[it.t][it.p] : null);
-  const n = pick(it.p, level, inSession, only, it.p === "push" && otherHeavy ? heavyNames() : []);
+  let n = pick(it.p, level, inSession, only, it.p === "push" && otherHeavy ? heavyNames() : []);
   if (!n) return false;
+  n = withMine(n, it.p, only, inSession, otherHeavy && !isHeavy(n));
   ses[i].n = n;
   return true;
 }
