@@ -7,6 +7,7 @@
   --accent: #1971c2;
   --on-accent: #fff;
   --line: #e3e1da;
+  --mine: #f08c00; /* « ma variante » dans l'arbre */
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -237,3 +238,98 @@ summary:focus-visible { outline-offset: -3px; border-radius: 12px; }
 .pg-mine { margin-left: auto; font-size: .72rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
 .pg-pin { width: 100%; margin-top: 8px; font-size: .85rem; }
 .pg-pin[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+/* ---------- Arbre de compétences ---------- */
+.tr-fams { padding-top: 14px; }
+.tr-sum {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 12px 14px; margin: 10px 0 8px;
+}
+.tr-sum p { margin: 0; display: flex; justify-content: space-between; gap: 8px; font-size: .92rem; }
+.tr-sum p span { color: var(--muted); }
+.tr-bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; margin: 8px 0; }
+.tr-bar span { display: block; height: 100%; background: var(--accent); }
+.tr-sum .tr-legend { justify-content: flex-start; flex-wrap: wrap; gap: 4px 12px; font-size: .78rem; color: var(--muted); }
+.tr-legend span::before {
+  content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+  margin-right: 4px; vertical-align: -1px; box-sizing: border-box;
+}
+.lg-done::before { background: var(--accent); }
+.lg-mine::before { background: var(--mine); }
+.lg-next::before { border: 2px dashed var(--accent); }
+.lg-locked::before { background: var(--line); }
+
+.tree { position: relative; list-style: none; margin: 0; padding: 0; }
+/* Tronc : trait vertical qui relie les pastilles. */
+.tree::before {
+  content: ""; position: absolute; left: 21px; top: 24px; bottom: 24px;
+  border-left: 2px solid var(--line);
+}
+.tn { position: relative; }
+.tn-btn {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 6px 0;
+  border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer;
+}
+.tn-dot {
+  position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  background: var(--line); color: var(--muted);
+}
+.tn-dot svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.tn-dot svg.fill { fill: currentColor; stroke: none; width: 22px; height: 22px; }
+.tn-target { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.s-done .tn-dot { background: var(--accent); color: var(--on-accent); }
+.s-mine .tn-dot { background: var(--mine); color: #fff; box-shadow: 0 0 0 5px rgba(240, 140, 0, .25); }
+.s-next .tn-dot { background: var(--card); border: 2px dashed var(--accent); color: var(--accent); }
+.s-locked .tn-name { color: var(--muted); }
+.tn-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.tn-name { font-weight: 600; }
+.tn-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .8rem; }
+.tn-meta .lvl { align-self: auto; }
+.tn-tag { font-weight: 600; color: var(--accent); }
+.s-mine .tn-tag { color: #a35a00; }
+@media (prefers-color-scheme: dark) { .s-mine .tn-tag { color: #ffc078; } }
+
+/* Branche : coude depuis le tronc, repliée par défaut. */
+.tb { position: relative; margin: 0 0 8px 21px; padding: 14px 0 0 24px; }
+.tb::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 20px; height: 38px; box-sizing: border-box;
+  border-left: 2px solid var(--line); border-bottom: 2px solid var(--line); border-bottom-left-radius: 12px;
+}
+.tb-head {
+  display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; width: 100%; min-height: 48px;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+  color: var(--text); font: inherit; text-align: left; cursor: pointer;
+}
+.tb.reached .tb-head { border-color: var(--accent); }
+.tb-title { font-weight: 700; font-size: .95rem; }
+.tb-title small { font-weight: 400; color: var(--muted); margin-left: 6px; white-space: nowrap; }
+.tb-hint { grid-column: 1; font-size: .82rem; color: var(--muted); }
+.tb.reached .tb-hint { color: var(--accent); font-weight: 600; }
+.tb-chev { grid-column: 2; grid-row: 1 / span 2; color: var(--muted); }
+.tb-chev::after { content: "▾"; }
+.tb-head[aria-expanded="true"] .tb-chev::after { content: "▴"; }
+.tb > .tree { margin-top: 4px; }
+
+/* Panneau du nœud touché (fenêtre modale, en bas de l'écran sur téléphone). */
+.sheet {
+  width: 100%; max-width: 560px; max-height: 88vh; margin: auto auto 0; padding: 8px 18px calc(18px + env(safe-area-inset-bottom, 0px));
+  border: 0; border-radius: 18px 18px 0 0; background: var(--card); color: var(--text); box-sizing: border-box; overflow-y: auto;
+}
+.sheet::backdrop { background: rgba(0, 0, 0, .45); }
+@media (min-width: 600px) { .sheet { margin: auto; border-radius: 18px; } }
+.sh-grip { width: 40px; height: 5px; border-radius: 99px; background: var(--line); margin: 0 auto 12px; }
+.sh-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.sheet h2 { margin: 0; color: var(--text); font-size: 1.3rem; }
+.sheet h2:focus { outline: none; }
+.sh-en, .sh-pos { margin: 2px 0 0; color: var(--muted); font-size: .88rem; }
+.sh-state { margin: 12px 0; padding: 9px 12px; border-radius: 10px; background: var(--bg); font-weight: 600; font-size: .92rem; }
+.sh-state.s-mine { background: rgba(240, 140, 0, .16); color: #8a4b00; }
+@media (prefers-color-scheme: dark) { .sh-state.s-mine { color: #ffc078; } }
+.sh-state.s-done, .sh-state.s-next { color: var(--accent); }
+.sh-info { margin: 0 0 14px; display: grid; gap: 10px; font-size: .92rem; }
+.sh-info dt { color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; }
+.sh-info dd { margin: 2px 0 0; }
+.sh-actions { display: flex; flex-direction: column; gap: 8px; }
+.sh-actions .btn { width: 100%; min-height: 48px; font-weight: 600; margin: 0; }
+.sh-main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }

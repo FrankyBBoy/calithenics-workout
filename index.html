@@ -24,6 +24,9 @@
     <button class="tab on" id="t1" role="tab" aria-selected="true" aria-controls="list" data-hash="exercices">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Exercices</span>
     </button>
+    <button class="tab" id="t4" role="tab" aria-selected="false" aria-controls="arbre" tabindex="-1" data-hash="arbre">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v5M12 12l-5 5M12 12l5 5"/></svg><span>Arbre</span>
+    </button>
     <button class="tab" id="t2" role="tab" aria-selected="false" aria-controls="plan" tabindex="-1" data-hash="seance">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg><span>Ma séance</span>
     </button>
@@ -41,6 +44,7 @@
 </div>
 <main id="contenu" tabindex="-1">
   <section class="panel" id="list" role="tabpanel" aria-labelledby="t1"></section>
+  <section class="panel" id="arbre" role="tabpanel" aria-labelledby="t4" hidden></section>
   <section class="panel" id="plan" role="tabpanel" aria-labelledby="t2" hidden></section>
   <section class="panel" id="guide" role="tabpanel" aria-labelledby="t3" hidden></section>
 </main>

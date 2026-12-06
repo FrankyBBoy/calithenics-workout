@@ -4,11 +4,14 @@ import { initLibrary } from "./library.js";
 import { initPlan, renderPlan, hasSession, newSession } from "./plan.js";
 import { renderGuide } from "./guide.js";
 import { initLadderUI } from "./progress.js";
+import { initTree, renderTree } from "./tree.js";
 
-const TABS = ["t1", "t2", "t3"];
-// Adresse de chaque onglet (#exercices, #seance, #guide) : le bouton Retour fonctionne.
-const HASHES = ["exercices", "seance", "guide"];
-const scrollPos = [0, 0, 0];
+// Onglets dans l'ordre d'affichage, avec leur panneau.
+const TABS = ["t1", "t4", "t2", "t3"];
+const PANELS = ["list", "arbre", "plan", "guide"];
+// Adresse de chaque onglet (#exercices, #arbre, #seance, #guide) : le bouton Retour fonctionne.
+const HASHES = ["exercices", "arbre", "seance", "guide"];
+const scrollPos = [0, 0, 0, 0];
 let current = 1;
 
 function tabFromHash() {
@@ -33,14 +36,14 @@ function tab(n) {
     el.tabIndex = on ? 0 : -1;
   });
   document.getElementById("bar").hidden = n !== 1;
-  document.getElementById("list").hidden = n !== 1;
-  document.getElementById("plan").hidden = n !== 2;
-  document.getElementById("guide").hidden = n !== 3;
-  if (n === 2) {
+  PANELS.forEach((id, i) => { document.getElementById(id).hidden = n !== i + 1; });
+  const name = HASHES[n - 1];
+  if (name === "arbre") renderTree();
+  if (name === "seance") {
     if (!hasSession()) newSession();
     renderPlan();
   }
-  if (n === 3) renderGuide();
+  if (name === "guide") renderGuide();
   // Retrouve la position de défilement de l'onglet au retour.
   if (n !== current) window.scrollTo(0, scrollPos[n - 1]);
   current = n;
@@ -72,6 +75,7 @@ async function start() {
   initLibrary();
   initPlan();
   initLadderUI();
+  initTree();
   TABS.forEach((id, i) => { document.getElementById(id).onclick = () => go(i + 1); });
   window.addEventListener("hashchange", () => {
     // Ignore les autres ancres (ex. « Aller au contenu »), sauf l'adresse vide (= Exercices).
