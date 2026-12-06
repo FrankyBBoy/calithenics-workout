@@ -1,4 +1,11 @@
 {
+  "families": [
+    {"name":"Poussée","chains":["pompes","pompes-explosives","dips","pompes-poirier"]},
+    {"name":"Tirage","chains":["tractions","tractions-avancees","traction-un-bras","muscle-up","front-lever","chin-ups"]},
+    {"name":"Skills","chains":["poirier","planche","back-lever","drapeau-humain","l-sit"]},
+    {"name":"Abdos","chains":["gainage-avant","dragon-flag","abdos","releves"]},
+    {"name":"Jambes","chains":["squat","ischios"]}
+  ],
   "chains": [
     {"id":"pompes","name":"Pompes","steps":[
       "Pompes contre le mur",

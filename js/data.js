@@ -10,6 +10,7 @@ export const data = {
   generator: null,  // règles du générateur de séance
   guide: null,      // contenu de l'onglet Guide
   progressions: [], // chaînes de progression (voir progress.js)
+  families: [],     // familles de l'arbre de compétences (voir tree.js)
 };
 
 const byId = new Map();
@@ -36,6 +37,7 @@ export async function loadData() {
   data.generator = gen;
   data.guide = guide;
   data.progressions = prog.chains;
+  data.families = prog.families || [];
 }
 
 /** Exercice par identifiant (le nom français d'origine, utilisé dans les séances sauvegardées). */
