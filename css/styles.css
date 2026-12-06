@@ -229,3 +229,8 @@ summary:focus-visible { outline-offset: -3px; border-radius: 12px; }
 .pg-all > summary { padding: 8px 0; font-weight: 500; font-size: .88rem; color: var(--accent); justify-content: flex-start; }
 .body details.pg-all > summary::after { content: "▾"; }
 .body details.pg-all[open] > summary::after { content: "▴"; }
+
+/* ---------- Ma séance : changer de variante ---------- */
+.swap { display: flex; gap: 6px; margin-top: 10px; }
+.swap .btn { flex: 1; padding: 8px 4px; font-size: .85rem; white-space: nowrap; }
+.swap .btn:disabled { opacity: .45; cursor: default; }

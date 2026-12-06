@@ -5,6 +5,7 @@ import { exerciseCard } from "./card.js";
 import { generate, replaceAt } from "./generator.js";
 import { loadSessions, saveSessions, loadCurrent, saveCurrent } from "./storage.js";
 import { timerHTML, handleTimerClick } from "./timer.js";
+import { placesOf, neighbor } from "./progress.js";
 
 const planEl = document.getElementById("plan");
 let ses = null;
@@ -65,11 +66,27 @@ function sessionHTML() {
       h += '<div class="item' + (isDone ? " fait" : "") + '">' +
         '<label class="check-zone"><input type="checkbox" class="check" data-d="' + i + '"' + (isDone ? " checked" : "") +
         ' aria-label="Fait : ' + esc(e.name) + '"></label>' +
-        exerciseCard(e, ' <button class="btn" data-i="' + i + '" aria-label="Remplacer ' + esc(e.name) + '">↻ Remplacer</button>', true) +
+        exerciseCard(e, swapHTML(e, i), true) +
         "</div>";
     });
   });
   return h;
+}
+
+/** Boutons « Plus facile / Remplacer / Plus difficile » d'un exercice de la séance. */
+function swapHTML(e, i) {
+  const place = placesOf(e.id)[0];
+  const replace = '<button class="btn" data-i="' + i + '" aria-label="Remplacer ' + esc(e.name) + '">↻ Remplacer</button>';
+  if (!place) return '<div class="swap">' + replace + "</div>";
+  const btn = (dir, label, short, arrow) => {
+    const id = neighbor(place, dir);
+    const t = id ? byName(id) : null;
+    const text = dir < 0 ? '<span aria-hidden="true">' + arrow + " </span>" + short : short + '<span aria-hidden="true"> ' + arrow + "</span>";
+    return t
+      ? '<button class="btn" data-sw="' + i + '" data-to="' + esc(id) + '" aria-label="' + label + " : remplacer par " + esc(t.name) + '">' + text + "</button>"
+      : '<button class="btn" disabled aria-label="' + label + ' : aucune">' + text + "</button>";
+  };
+  return '<div class="swap">' + btn(-1, "Plus facile", "Facile", "▼") + replace + btn(1, "Plus difficile", "Difficile", "▲") + "</div>";
 }
 
 function progressText() {
@@ -136,6 +153,16 @@ export function initPlan() {
         const st = planEl.querySelector('[role="status"]');
         if (st) st.textContent = "Séance copiée dans le presse-papier.";
       });
+    } else if (b.dataset.sw) {
+      // Variante voisine dans la progression : seul le nom change, la place dans la séance reste.
+      const i = +b.dataset.sw;
+      ses[i].n = b.dataset.to;
+      done = done.filter((x) => x !== i);
+      persist();
+      renderPlan();
+      const box = planEl.querySelector('.check[data-d="' + i + '"]');
+      const card = box && box.closest(".item").querySelector("details[data-ex]");
+      if (card) { card.open = true; card.querySelector("summary").focus({ preventScroll: true }); }
     } else if (b.dataset.i) {
       const i = +b.dataset.i;
       if (replaceAt(ses, i, level)) {
