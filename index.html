@@ -19,13 +19,10 @@
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header>
   <h1>Calisthenics</h1>
-  <p>Exercices par catégorie et par niveau : touche un exercice pour voir l’exécution et les séries suggérées.</p>
+  <p>Touche un exercice pour voir sa fiche complète : exécution, séries suggérées et vidéo.</p>
   <div class="tabs" role="tablist" aria-label="Sections">
-    <button class="tab on" id="t1" role="tab" aria-selected="true" aria-controls="list" data-hash="exercices">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Exercices</span>
-    </button>
-    <button class="tab" id="t4" role="tab" aria-selected="false" aria-controls="arbre" tabindex="-1" data-hash="arbre">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v5M12 12l-5 5M12 12l5 5"/></svg><span>Arbre</span>
+    <button class="tab on" id="t1" role="tab" aria-selected="true" aria-controls="arbre" data-hash="exercices">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v5M12 12l-5 5M12 12l5 5"/></svg><span>Exercices</span>
     </button>
     <button class="tab" id="t2" role="tab" aria-selected="false" aria-controls="plan" tabindex="-1" data-hash="seance">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg><span>Ma séance</span>
@@ -37,14 +34,12 @@
 </header>
 <div class="bar" id="bar" role="search">
   <label class="sr-only" for="q">Rechercher un exercice</label>
-  <input id="q" type="search" placeholder="Rechercher un exercice…" autocomplete="off">
-  <div class="chips" id="chips" role="group" aria-label="Catégorie"></div>
-  <div class="chips" id="lv" role="group" aria-label="Niveau"></div>
+  <input id="q" type="search" placeholder="Rechercher dans tous les exercices…" autocomplete="off">
+  <div class="chips" id="chips" role="group" aria-label="Famille"></div>
   <p class="sr-only" id="count" aria-live="polite"></p>
 </div>
 <main id="contenu" tabindex="-1">
-  <section class="panel" id="list" role="tabpanel" aria-labelledby="t1"></section>
-  <section class="panel" id="arbre" role="tabpanel" aria-labelledby="t4" hidden></section>
+  <section class="panel" id="arbre" role="tabpanel" aria-labelledby="t1"></section>
   <section class="panel" id="plan" role="tabpanel" aria-labelledby="t2" hidden></section>
   <section class="panel" id="guide" role="tabpanel" aria-labelledby="t3" hidden></section>
 </main>

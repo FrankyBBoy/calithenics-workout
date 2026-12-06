@@ -20,9 +20,9 @@ data/
 js/
   main.js             démarrage et onglets
   data.js             chargement des données, noms affichés
-  library.js          onglet Exercices (recherche, filtres)
-  card.js             fiche d'exercice repliable
+  card.js             contenu d'une fiche d'exercice (panneau et Ma séance)
   profiles.js         tableau par objectif (force / hypertrophie / endurance)
+  tree.js             onglet Exercices : arbre, recherche, fiches
   progress.js         progressions : échelle dans les fiches, variantes voisines
   generator.js        génération et remplacement d'exercices
   plan.js             onglet Ma séance

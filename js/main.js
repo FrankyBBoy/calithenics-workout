@@ -1,17 +1,16 @@
 // Point d'entrée : charge les données puis branche les onglets.
 import { loadData } from "./data.js";
-import { initLibrary } from "./library.js";
 import { initPlan, renderPlan, hasSession, newSession } from "./plan.js";
 import { renderGuide } from "./guide.js";
 import { initLadderUI } from "./progress.js";
 import { initTree, renderTree } from "./tree.js";
 
 // Onglets dans l'ordre d'affichage, avec leur panneau.
-const TABS = ["t1", "t4", "t2", "t3"];
-const PANELS = ["list", "arbre", "plan", "guide"];
-// Adresse de chaque onglet (#exercices, #arbre, #seance, #guide) : le bouton Retour fonctionne.
-const HASHES = ["exercices", "arbre", "seance", "guide"];
-const scrollPos = [0, 0, 0, 0];
+const TABS = ["t1", "t2", "t3"];
+const PANELS = ["arbre", "plan", "guide"];
+// Adresse de chaque onglet (#exercices, #seance, #guide) : le bouton Retour fonctionne.
+const HASHES = ["exercices", "seance", "guide"];
+const scrollPos = [0, 0, 0];
 let current = 1;
 
 function tabFromHash() {
@@ -38,7 +37,7 @@ function tab(n) {
   document.getElementById("bar").hidden = n !== 1;
   PANELS.forEach((id, i) => { document.getElementById(id).hidden = n !== i + 1; });
   const name = HASHES[n - 1];
-  if (name === "arbre") renderTree();
+  if (name === "exercices") renderTree();
   if (name === "seance") {
     if (!hasSession()) newSession();
     renderPlan();
@@ -68,11 +67,12 @@ async function start() {
   try {
     await loadData();
   } catch (err) {
-    document.getElementById("list").innerHTML = '<p class="empty">Impossible de charger les exercices. Recharge la page.</p>';
+    document.getElementById("arbre").innerHTML = '<p class="empty">Impossible de charger les exercices. Recharge la page.</p>';
     console.error(err);
     return;
   }
-  initLibrary();
+  // Ancienne adresse de l'onglet Arbre (fusionné dans Exercices).
+  if (location.hash === "#arbre") history.replaceState(history.state, "", "#exercices");
   initPlan();
   initLadderUI();
   initTree();
@@ -80,9 +80,10 @@ async function start() {
   window.addEventListener("hashchange", () => {
     // Ignore les autres ancres (ex. « Aller au contenu »), sauf l'adresse vide (= Exercices).
     const h = location.hash.replace("#", "");
+    if (h === "arbre") { history.replaceState(null, "", "#exercices"); tab(1); return; }
     if (h === "" || HASHES.indexOf(h) >= 0) tab(tabFromHash());
   });
-  if (tabFromHash() !== 1) tab(tabFromHash());
+  tab(tabFromHash());
   document.querySelector(".tabs").addEventListener("keydown", onTabKey);
 }
 
