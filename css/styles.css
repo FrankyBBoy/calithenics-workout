@@ -196,3 +196,36 @@ summary:focus-visible { outline-offset: -3px; border-radius: 12px; }
 @media (min-width: 900px) {
   .actions { bottom: 12px; }
 }
+
+/* ---------- Progressions (échelle dans les fiches) ---------- */
+.pgs { margin: 4px 0 12px; }
+.pg-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.pg-tabs .chip { min-height: 36px; padding: 4px 12px; font-size: .85rem; }
+.pg { background: var(--bg); border-radius: 10px; padding: 10px; }
+.body .pg-head { margin: 0 0 6px; font-size: .9rem; }
+.body .pg-steps { list-style: none; margin: 0; padding: 0; }
+.body .pg-step { position: relative; margin: 0; padding: 6px 8px 6px 30px; border-radius: 8px; }
+.pg-step::before {
+  content: ""; position: absolute; left: 10px; top: 15px; width: 10px; height: 10px;
+  border-radius: 50%; border: 2px solid var(--muted); box-sizing: border-box;
+}
+.pg-step + .pg-step::after {
+  content: ""; position: absolute; left: 14px; top: -6px; height: 20px; border-left: 2px solid var(--line);
+}
+.pg-step.cur { background: var(--card); box-shadow: inset 3px 0 0 var(--accent); }
+.pg-step.cur::before { background: var(--accent); border-color: var(--accent); }
+.pg-step.cur .pg-name { font-weight: 700; color: var(--accent); }
+.pg-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pg-link {
+  border: 0; background: none; padding: 4px 0; margin: 0; font: inherit; text-align: left;
+  color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; cursor: pointer;
+}
+.pg-alts .pg-link { padding: 2px 0; }
+.pg-alts { display: block; font-size: .82rem; color: var(--muted); margin-top: 2px; }
+.pg-navs { display: flex; gap: 8px; margin-top: 8px; }
+.pg-navs .btn { flex: 1; font-weight: 600; }
+.pg-navs .btn:disabled { opacity: .45; cursor: default; }
+.body details.pg-all { background: none; border: 0; margin: 6px 0 0; }
+.pg-all > summary { padding: 8px 0; font-weight: 500; font-size: .88rem; color: var(--accent); justify-content: flex-start; }
+.body details.pg-all > summary::after { content: "▾"; }
+.body details.pg-all[open] > summary::after { content: "▴"; }

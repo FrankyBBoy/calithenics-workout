@@ -25,7 +25,7 @@ export function profileHTML(e) {
     .join("");
   const note = kind === "sk"
     ? "* Pour ces deux objectifs, choisis une variante plus facile."
-    : "Si tu n’atteins pas le bas de la fourchette, passe à la variante précédente.";
+    : "Sous la fourchette 3 séances de suite : variante plus facile. Haut de la fourchette 2 séances de suite : variante plus difficile.";
   return '<div class="tw"><table class="prof"><tr><th scope="col">Objectif</th><th scope="col">Séries × reps</th><th scope="col">Repos</th></tr>' +
     rows + '</table></div><p class="muted">' + note + "</p>";
 }

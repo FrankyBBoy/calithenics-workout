@@ -155,7 +155,8 @@
         },
         {
           "title": "3. Passer à l’exercice suivant",
-          "html": "<p><b>Tu avances</b> quand tu fais 3 séries au haut de la fourchette, sur 2 séances de suite, avec 2 reps en réserve et sans compensation (cambrure, élan, amplitude réduite). Pour les tenues : 3 × 30 s (skills : 3 × 20 s).</p><p><b>Tu restes</b> si tu es dans la fourchette. <b>Tu recules</b> d’une variante si tu tombes sous le bas de la fourchette 3 séances de suite.</p><p>Exemples de chaînes sur ce site :</p><ul><li>Pompes inclinées → standard → déclinées ou archer → pseudo planche</li><li>Rows australiens → négatives de tractions → tractions</li><li>Squat → fentes → squat bulgare → pistol squat</li><li>Dips sur banc → dips aux barres parallèles</li></ul>"
+          "html": "<p><b>Tu avances</b> quand tu fais 3 séries au haut de la fourchette, sur 2 séances de suite, avec 2 reps en réserve et sans compensation (cambrure, élan, amplitude réduite). Pour les tenues : 3 × 30 s (skills : 3 × 20 s).</p><p><b>Tu restes</b> si tu es dans la fourchette. <b>Tu recules</b> d’une variante si tu tombes sous le bas de la fourchette 3 séances de suite.</p><p>Chaque fiche d’exercice montre sa progression, avec les boutons <b>Plus facile</b> et <b>Plus difficile</b>. Les progressions du site, de la plus facile à la plus difficile :</p>",
+          "chains": true
         },
         {
           "title": "4. Semaine type (2 jours) et décharge",

@@ -3,6 +3,7 @@ import { loadData } from "./data.js";
 import { initLibrary } from "./library.js";
 import { initPlan, renderPlan, hasSession, newSession } from "./plan.js";
 import { renderGuide } from "./guide.js";
+import { initLadderTabs } from "./progress.js";
 
 const TABS = ["t1", "t2", "t3"];
 // Adresse de chaque onglet (#exercices, #seance, #guide) : le bouton Retour fonctionne.
@@ -70,6 +71,7 @@ async function start() {
   }
   initLibrary();
   initPlan();
+  initLadderTabs();
   TABS.forEach((id, i) => { document.getElementById(id).onclick = () => go(i + 1); });
   window.addEventListener("hashchange", () => {
     // Ignore les autres ancres (ex. « Aller au contenu »), sauf l'adresse vide (= Exercices).

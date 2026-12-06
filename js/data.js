@@ -9,6 +9,7 @@ export const data = {
   exercises: [],    // liste des exercices, triée par catégorie
   generator: null,  // règles du générateur de séance
   guide: null,      // contenu de l'onglet Guide
+  progressions: [], // chaînes de progression (voir progress.js)
 };
 
 const byId = new Map();
@@ -20,10 +21,11 @@ async function getJSON(path) {
 }
 
 export async function loadData() {
-  const [ex, gen, guide] = await Promise.all([
+  const [ex, gen, guide, prog] = await Promise.all([
     getJSON("data/exercises.json"),
     getJSON("data/generator.json"),
     getJSON("data/guide.json"),
+    getJSON("data/progressions.json"),
   ]);
   data.categories = ex.categories;
   // Tri stable par catégorie : l'ordre du fichier est conservé dans chaque catégorie.
@@ -33,6 +35,7 @@ export async function loadData() {
   data.exercises.forEach((e) => byId.set(e.id, e));
   data.generator = gen;
   data.guide = guide;
+  data.progressions = prog.chains;
 }
 
 /** Exercice par identifiant (le nom français d'origine, utilisé dans les séances sauvegardées). */

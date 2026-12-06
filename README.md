@@ -16,12 +16,14 @@ data/
   exercises.json      catégories + tous les exercices
   generator.json      règles du générateur de séance
   guide.json          contenu de l'onglet Guide
+  progressions.json   chaînes de progression (variantes de la plus facile à la plus difficile)
 js/
   main.js             démarrage et onglets
   data.js             chargement des données, noms affichés
   library.js          onglet Exercices (recherche, filtres)
   card.js             fiche d'exercice repliable
   profiles.js         tableau par objectif (force / hypertrophie / endurance)
+  progress.js         progressions : échelle dans les fiches, variantes voisines
   generator.js        génération et remplacement d'exercices
   plan.js             onglet Ma séance
   storage.js          séances sauvegardées (localStorage)
@@ -40,6 +42,10 @@ Ajoute un objet dans `data/exercises.json` :
 - `category` : une des valeurs de `categories`.
 - `level` : 1 débutant, 2 intermédiaire, 3 avancé.
 - `video` : requête de recherche YouTube (« tutorial » est ajouté automatiquement).
+
+## Progressions
+
+`data/progressions.json` range les exercices en chaînes, de la plus facile à la plus difficile. Chaque étape est un `id` d'exercice, ou `{"main": id, "alts": [ids]}` quand plusieurs variantes ont le même niveau. Un exercice peut appartenir à plusieurs chaînes. Un `id` inconnu est signalé dans la console. Les chaînes d'une seule étape ne sont pas affichées.
 
 ## Tester en local
 

@@ -1,5 +1,6 @@
 // Onglet « Guide » : rendu du contenu de data/guide.json.
 import { data } from "./data.js";
+import { chainsListHTML } from "./progress.js";
 
 export function renderGuide() {
   const g = data.guide;
@@ -12,7 +13,7 @@ export function renderGuide() {
   });
   g.sections.forEach((s) => {
     h += "<h2>" + s.title + "</h2>" + s.items.map((d) =>
-      "<details><summary><span>" + d.title + '</span></summary><div class="body">' + d.html + "</div></details>").join("");
+      "<details><summary><span>" + d.title + '</span></summary><div class="body">' + d.html + (d.chains ? chainsListHTML() : "") + "</div></details>").join("");
   });
   document.getElementById("guide").innerHTML = h;
 }
